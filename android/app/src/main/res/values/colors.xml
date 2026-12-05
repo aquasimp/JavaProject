@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hazri_primary">#283593</color>
+    <color name="hazri_on_primary">#FFFFFF</color>
+    <color name="hazri_primary_container">#DCE1FF</color>
+    <color name="hazri_on_primary_container">#00105C</color>
+    <color name="hazri_secondary">#00695C</color>
+    <color name="hazri_on_secondary">#FFFFFF</color>
+    <color name="hazri_secondary_container">#A7F3E5</color>
+    <color name="hazri_on_secondary_container">#00201B</color>
+    <color name="hazri_surface">#F8F9FD</color>
+    <color name="hazri_surface_card">#FFFFFF</color>
+    <color name="hazri_on_surface">#1A1C24</color>
+    <color name="hazri_on_surface_variant">#5A6072</color>
+
+    <color name="status_present_bg">#E6F4EA</color>
+    <color name="status_present_fg">#137333</color>
+    <color name="status_late_bg">#FEF7E0</color>
+    <color name="status_late_fg">#B06000</color>
+    <color name="status_pending_bg">#E8F0FE</color>
+    <color name="status_pending_fg">#1967D2</color>
+    <color name="status_rejected_bg">#FCE8E6</color>
+    <color name="status_rejected_fg">#C5221F</color>
+    <color name="status_demo_bg">#FFF3E0</color>
+    <color name="status_demo_fg">#E65100</color>
+</resources>

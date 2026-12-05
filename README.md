@@ -59,7 +59,8 @@ cd android
 | Backend auth, RBAC, courses, rooms, sessions, audit chain | `[MUST]` | Done (Phase 2) | Flyway + Spring Security + Nimbus JWT + MockMvc tests |
 | Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | Done (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17`, rate limit, startup guard |
 | CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | Done (Phase 4) | Formula-injection safe CSV, Postgres 16 + Docker verified |
-| Android Student flow (activate, bind, mark, bunk calculator) | `[MUST]` | In progress (Phases 5–6) | Keystore EC P-256 + BiometricPrompt + Sensing |
+| Android auth & Keystore device binding (Phase 5) | `[MUST]` | Done (Phase 5) | Material 3 + Retrofit/OkHttp + Keystore EC P-256 + 10 JVM tests |
+| Android Student flow (mark attendance, sensing, bunk math) | `[MUST]` | In progress (Phase 6) | Next: GPS/Wi-Fi/BLE sensing, Mark Attendance, analytics |
 | Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | Planned (Phase 7) | BLE advertiser + ETag 3s polling |
 | XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Partial (Backend Done, Android Planned) | Apache POI 6.0.0 + OpenPDF 3.0.7 + Timetable API |
 | Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | Planned (Phase 8) | All 11 docs + README sync |

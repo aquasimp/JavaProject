@@ -1,20 +1,89 @@
 package com.xnacro.hazri;
 
 import android.os.Bundle;
+import android.view.View;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.AppBarConfiguration;
+import androidx.navigation.ui.NavigationUI;
 
 import com.xnacro.hazri.databinding.ActivityMainBinding;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 /**
- * Main single-activity host for the Hazri Android client.
+ * Main single-activity host for the Hazri Android client, coordinating Navigation Component,
+ * global session-expiry redirect, and persistent DEMO security mode visibility (§10.1).
  */
 public class MainActivity extends AppCompatActivity {
 
+    private ActivityMainBinding binding;
+    private NavController navController;
+    private AppBarConfiguration appBarConfiguration;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
-        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        setSupportActionBar(binding.topAppBar);
+
+        NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host_fragment);
+        if (navHost == null) {
+            throw new IllegalStateException("NavHostFragment missing from activity_main.xml");
+        }
+        navController = navHost.getNavController();
+
+        Set<Integer> topLevel = new HashSet<>(Arrays.asList(
+                R.id.launcherFragment,
+                R.id.welcomeAuthFragment,
+                R.id.deviceSetupFragment,
+                R.id.studentHomeFragment,
+                R.id.teacherHomeFragment
+        ));
+        appBarConfiguration = new AppBarConfiguration.Builder(topLevel).build();
+        NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
+
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            int id = destination.getId();
+            boolean hideToolbar = id == R.id.launcherFragment || id == R.id.welcomeAuthFragment;
+            binding.topAppBar.setVisibility(hideToolbar ? View.GONE : View.VISIBLE);
+            refreshDemoBanner();
+        });
+
+        appContainer().setSessionExpiredCallback(() -> {
+            refreshDemoBanner();
+            if (!isFinishing() && navController.getCurrentDestination() != null
+                    && navController.getCurrentDestination().getId() != R.id.welcomeAuthFragment) {
+                navController.navigate(R.id.action_global_to_welcome);
+            }
+        });
+
+        refreshDemoBanner();
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        return (navController != null && NavigationUI.navigateUp(navController, appBarConfiguration))
+                || super.onSupportNavigateUp();
+    }
+
+    public AppContainer appContainer() {
+        return ((HazriApp) getApplication()).container();
+    }
+
+    public void refreshDemoBanner() {
+        if (binding == null) {
+            return;
+        }
+        boolean demo = appContainer().tokenStore.isDemoSecurityMode();
+        binding.demoBanner.setVisibility(demo ? View.VISIBLE : View.GONE);
     }
 }

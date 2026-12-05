@@ -1,6 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Hazri" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#283593</item>
-        <item name="colorSecondary">#00695C</item>
+        <item name="colorPrimary">@color/hazri_primary</item>
+        <item name="colorOnPrimary">@color/hazri_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hazri_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hazri_on_primary_container</item>
+        <item name="colorSecondary">@color/hazri_secondary</item>
+        <item name="colorOnSecondary">@color/hazri_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hazri_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hazri_on_secondary_container</item>
+        <item name="android:colorBackground">@color/hazri_surface</item>
+        <item name="colorSurface">@color/hazri_surface_card</item>
+        <item name="colorOnSurface">@color/hazri_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/hazri_on_surface_variant</item>
+    </style>
+
+    <style name="Widget.Hazri.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/hazri_surface_card</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
     </style>
 </resources>

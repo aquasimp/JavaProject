@@ -1,4 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hazri</string>
     <string name="hazri_tagline">Proxy-Proof Classroom Attendance</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="ok">OK</string>
+    <string name="close">Close</string>
+    <string name="demo_mode_badge">DEMO Security Active</string>
+    <string name="demo_mode_banner">Running in DEMO attestation mode (emulator-friendly). Do not rely on this mode for production exams.</string>
+
+    <!-- Auth & Activation -->
+    <string name="tab_login">Sign In</string>
+    <string name="tab_activate">Activate Student</string>
+    <string name="hint_identifier">College Email or Roll No</string>
+    <string name="hint_password">Password (min 10 chars)</string>
+    <string name="hint_roll_no">Roll Number (e.g. 26CSE001)</string>
+    <string name="hint_activation_code">One-Time Activation Code</string>
+    <string name="hint_new_password">Choose Password (10+ characters)</string>
+    <string name="hint_server_url">Backend Base URL (Debug)</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_activate">Activate &amp; Sign In</string>
+    <string name="err_empty_fields">Please fill in all required fields.</string>
+    <string name="err_password_short">Password must be at least 10 characters.</string>
+    <string name="err_invalid_roll">Please enter your valid roll number.</string>
+    <string name="err_invalid_email">Please enter a valid email address.</string>
+    <string name="err_invalid_otp">Enter the 6-digit classroom code.</string>
+
+    <!-- Device Binding -->
+    <string name="device_setup_title">Register Your Phone</string>
+    <string name="device_setup_subtitle">Hazri binds one hardware-backed key to your account so nobody else can mark attendance for you.</string>
+    <string name="check_screen_lock">Screen Lock Protected</string>
+    <string name="check_biometric">Fingerprint / Face Enrolled</string>
+    <string name="check_keystore">Android Keystore Ready</string>
+    <string name="btn_bind_device">Bind This Device</string>
+    <string name="btn_open_security_settings">Open Security Settings</string>
+    <string name="btn_continue_home">Continue to Hazri</string>
+    <string name="status_device_active">Device Status: ACTIVE</string>
+    <string name="status_device_pending">Device Status: PENDING APPROVAL — Ask your teacher to approve this device change.</string>
+    <string name="status_device_revoked">Device Status: REVOKED</string>
+    <string name="status_device_none">Device Status: NOT BOUND</string>
+    <string name="fix_biometric_message">Enroll a fingerprint or strong face lock in Android Settings to bind your device.</string>
+
+    <!-- Student Flow -->
+    <string name="student_home_title">My Classes</string>
+    <string name="live_now_header">Live Attendance Open</string>
+    <string name="no_live_sessions">No live attendance sessions right now. Pull down to refresh.</string>
+    <string name="btn_mark_attendance">Mark Attendance</string>
+    <string name="today_timetable_header">Today\'s Timetable</string>
+    <string name="no_timetable_today">No scheduled classes for today.</string>
+    <string name="my_courses_header">Attendance Standing</string>
+    <string name="warning_below_75">Below 75%% requirement</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="mark_title">Mark Attendance</string>
+    <string name="mark_otp_hint">Enter 6-digit code shown in class</string>
+    <string name="mark_step_permissions">Check Location &amp; Bluetooth sensors</string>
+    <string name="mark_step_location">Verify classroom GPS location</string>
+    <string name="mark_step_room">Sense classroom BLE / Wi-Fi proof</string>
+    <string name="mark_step_biometric">Confirm fingerprint / face &amp; sign</string>
+    <string name="mark_btn_start">Verify &amp; Submit</string>
+    <string name="mark_btn_grant_perms">Enable Location &amp; Bluetooth</string>
+    <string name="mark_state_ready">Sensors ready. Enter the code and tap Verify &amp; Submit.</string>
+    <string name="mark_state_collecting">Sensing classroom signals (up to 5 s)…</string>
+    <string name="mark_state_biometric">Confirm your fingerprint or face to sign…</string>
+    <string name="mark_state_submitting">Verifying on server…</string>
+    <string name="biometric_prompt_title">Confirm Classroom Attendance</string>
+    <string name="biometric_prompt_subtitle">Unlock your device key to sign this attendance proof</string>
+    <string name="outcome_present">Marked PRESENT</string>
+    <string name="outcome_late">Marked LATE</string>
+    <string name="outcome_pending">Sent for Teacher Review</string>
+    <string name="outcome_rejected">Attendance Not Accepted</string>
+
+    <string name="bunk_calc_title">Bunk &amp; Catch-Up Calculator</string>
+    <string name="bunk_held_label">Held Classes (T)</string>
+    <string name="bunk_attended_label">Attended (A)</string>
+    <string name="bunk_target_label">Target %% (P)</string>
+    <string name="bunk_can_miss">Safe: you can still miss %1$d class(es).</string>
+    <string name="bunk_must_attend">Attend %1$d class(es) in a row to reach %2$d%%.</string>
+    <string name="bunk_not_recoverable">Not recoverable to 100%% after missing a class.</string>
+    <string name="pending_explain">Pending Review means your GPS/room proof was borderline; it does not count until your teacher approves it.</string>
+
+    <string name="profile_title">Profile &amp; Privacy</string>
+    <string name="privacy_title">Privacy &amp; Data Notice</string>
+    <string name="privacy_body">Hazri reads your location, Wi-Fi scan, and BLE beacon only when you tap Mark Attendance (never in the background). Wi-Fi router IDs are hashed with a server pepper, teachers see only evidence summaries instead of raw coordinates, and raw GPS samples are automatically deleted after 30 days.</string>
+    <string name="btn_rebind_device">Re-bind / Change Device</string>
+    <string name="btn_language_toggle">Switch Language (EN / हिन्दी)</string>
+    <string name="btn_logout">Sign Out</string>
+
+    <!-- Teacher Flow -->
+    <string name="teacher_home_title">Teacher Console</string>
+    <string name="btn_new_course">New Course</string>
+    <string name="btn_device_approvals">Device Approvals</string>
+    <string name="btn_room_calibration">Calibrate Room</string>
+    <string name="btn_start_session">Start Session</string>
+    <string name="btn_present_mode">Present Code Full-Screen</string>
+    <string name="btn_export_report">Export Report</string>
+    <string name="security_meter_high">Security Meter: HIGH — Room-level proof + Rotating OTP active</string>
+    <string name="security_meter_medium">Security Meter: MEDIUM — GPS + Rotating OTP (no room-level proof)</string>
+    <string name="security_meter_low">Security Meter: LOW — Weak anchor or Static OTP; consider enabling BLE or using a calibrated room</string>
+
+    <!-- ReasonCode Student-Safe Messages (§5.9, Appendix B) -->
+    <string name="rc_session_not_open">This class isn\'t taking attendance right now.</string>
+    <string name="rc_not_enrolled">You\'re not enrolled in this course. Please contact your teacher.</string>
+    <string name="rc_otp_invalid">That code didn\'t work. Check the current code and try again.</string>
+    <string name="rc_otp_locked">Too many tries. Please ask your teacher.</string>
+    <string name="rc_challenge_invalid">Something went wrong. Please start again.</string>
+    <string name="rc_challenge_expired">That took too long. Please try again.</string>
+    <string name="rc_signature_invalid">We couldn\'t verify this request from your phone.</string>
+    <string name="rc_device_not_bound">This phone isn\'t registered for your account.</string>
+    <string name="rc_attestation_failed">This phone can\'t be verified as secure.</string>
+    <string name="rc_biometric_required">Please confirm with your fingerprint or face.</string>
+    <string name="rc_mock_location">Turn off any fake-location apps and try again.</string>
+    <string name="rc_location_insufficient">We couldn\'t get a good location. Turn on high-accuracy location and try again.</string>
+    <string name="rc_location_outside">You don\'t seem to be in the classroom.</string>
+    <string name="rc_location_uncertain">Move closer to the classroom and try again.</string>
+    <string name="rc_room_proof">Turn on Bluetooth and Wi-Fi, sit inside the room and try again.</string>
+    <string name="rc_timing_suspicious">Please wait a moment while sensors finish scanning.</string>
+    <string name="rc_risk_too_high">We couldn\'t confirm you\'re in class. Please see your teacher.</string>
+    <string name="rc_needs_review">Sent to your teacher for confirmation.</string>
+    <string name="rc_rate_limited">Too many attempts. Please wait a minute.</string>
+    <string name="rc_already_marked">You\'re already marked for this class.</string>
+    <string name="rc_teacher_not_at_room">You don\'t seem to be at this room. Move closer and try again.</string>
+    <string name="rc_generic">Unable to complete request. Please try again.</string>
 </resources>
