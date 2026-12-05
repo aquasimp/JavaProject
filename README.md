@@ -57,8 +57,8 @@ cd android
 | Repo scaffold, build pipeline & CI | `[MUST]` | Done (Phase 0) | Maven multi-module + Android Gradle + GH Actions |
 | Core verification engine & `SimulationMain` | `[MUST]` | Done (Phase 1) | Pure Java 21, >=85% JaCoCo gate, 19/19 Appendix D PASS |
 | Backend auth, RBAC, courses, rooms, sessions, audit chain | `[MUST]` | Done (Phase 2) | Flyway + Spring Security + Nimbus JWT + MockMvc tests |
-| Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | In progress (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17` |
-| CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | Planned (Phase 4) | Formula-injection safe CSV |
+| Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | Done (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17`, rate limit, startup guard |
+| CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | In progress (Phase 4) | Formula-injection safe CSV |
 | Android Student flow (activate, bind, mark, bunk calculator) | `[MUST]` | Planned (Phases 5–6) | Keystore EC P-256 + BiometricPrompt + Sensing |
 | Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | Planned (Phase 7) | BLE advertiser + ETag 3s polling |
 | XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Planned (Phases 4, 7, 8) | Apache POI + OpenPDF |

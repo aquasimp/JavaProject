@@ -11,3 +11,5 @@ spring:
 hazri:
   security:
     mode: DEMO
+    rate-limit:
+      login-per-minute-per-ip: 200
