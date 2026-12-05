@@ -27,7 +27,7 @@
         <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
         <bouncycastle.version>1.87</bouncycastle.version>
         <apache-poi.version>6.0.0</apache-poi.version>
-        <openpdf.version>4.0.0</openpdf.version>
+        <openpdf.version>3.0.7</openpdf.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>

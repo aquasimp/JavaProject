@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hazri-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hazri}
+      POSTGRES_USER: ${POSTGRES_USER:-hazri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hazri-local-dev-pass}
+    # Kept private inside the Compose network (optional local binding: "127.0.0.1:15432:5432")
+    expose:
+      - "5432"
+    volumes:
+      - hazri_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  hazri-server:
+    build:
+      context: ./backend
+      dockerfile: hazri-server/Dockerfile
+    container_name: hazri-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-hazri}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-hazri}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-hazri-local-dev-pass}
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      HAZRI_SECURITY_MODE: ${HAZRI_SECURITY_MODE:-DEMO}
+      HAZRI_JWT_SECRET: ${HAZRI_JWT_SECRET:-dev-only-jwt-secret-change-me-at-least-32-bytes-long!!}
+      HAZRI_CRYPTO_MASTER_KEY: ${HAZRI_CRYPTO_MASTER_KEY:-ZGV2LW9ubHktMzItYnl0ZS1hZXMtZ2NtLWtleS0wMDAx}
+      HAZRI_HASH_PEPPER: ${HAZRI_HASH_PEPPER:-dev-only-pepper-change-me-before-prod}
+      HAZRI_ALLOWED_SIGNING_CERT_SHA256: ${HAZRI_ALLOWED_SIGNING_CERT_SHA256:-}
+
+volumes:
+  hazri_pgdata:

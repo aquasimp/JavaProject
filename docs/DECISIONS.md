@@ -33,3 +33,8 @@ This log records every architectural, dependency, and security trade-off made wh
 - **Decision:** Initialized Git directly inside `c:\Users\anura\Downloads\Java Project` on branch `main` with remote `origin = https://github.com/aquasimp/JavaProject.git` (verified empty remote repository prior to initialization).
 - **Alternatives:** Cloning into a nested folder.
 - **Reason:** Matches the mandatory GitHub workspace rule that `Java Project` itself is the repository root and preserves the attached `HAZRI_PROMPT.md` at root as specified in §13.
+
+### D-007: OpenPDF `3.0.7` for Java 21 LTS Compatibility
+- **Decision:** Pin `com.github.librepdf:openpdf` to `3.0.7` (with package `org.openpdf.text.*`) instead of `4.0.0`.
+- **Alternatives:** Using OpenPDF `4.0.0` (which targets Java 25 bytecode version 69.0) or switching to a different PDF library.
+- **Reason:** `openpdf:4.0.0` compiles to classfile version 69.0 (Java 25), which is incompatible with our fixed Java 21 LTS toolchain (classfile 65.0). `3.0.7` is the latest Java-21-compatible stable release of OpenPDF.
