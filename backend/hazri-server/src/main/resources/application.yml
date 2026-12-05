@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: hazri-server
+  profiles:
+    default: dev
+  datasource:
+    url: jdbc:h2:mem:hazri;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

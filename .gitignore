@@ -1,0 +1,49 @@
+# Compiled class files and build outputs
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.apk
+*.aab
+*.ap_
+
+# Maven & Gradle caches / generated wrappers' temp files
+.mvn/timing.properties
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# Android Studio / local environment
+local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+*.hprof
+
+# Secrets, keystores, and local DBs
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.db
+*.mv.db
+*.trace.db
+*.log
+logs/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/

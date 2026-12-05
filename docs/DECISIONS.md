@@ -1,0 +1,35 @@
+# Engineering Decisions Log (`DECISIONS.md`)
+
+This log records every architectural, dependency, and security trade-off made while building **Hazri** (`decision · alternatives · reason`).
+
+---
+
+### D-001: Spring Boot 4.2.0 LTS/Current Stable & Jackson 3 (`tools.jackson.*`)
+- **Decision:** Use Spring Boot `4.2.0` (verified latest stable from `https://start.spring.io/metadata/client` and Maven Central) with Java 21 LTS, Flyway `12.11.0`, Hibernate `7.4.15.Final`, Spring Security `7`, Jackson `3.1.8` (`tools.jackson.databind.*`), and `springdoc-openapi-starter-webmvc-ui:3.2.1`.
+- **Alternatives:** Pinning older Spring Boot `3.4.x` / `3.5.x` with Jackson 2.
+- **Reason:** §0 rule 5 requires using the latest stable versions from official sources. `start.spring.io` defaults to `4.2.0` and `springdoc-openapi:3.2.1` specifically targets Spring Boot `4.2.0`, giving first-class Java 21, modern Spring Security 7 defaults, and clean modular starters without deprecated APIs.
+
+### D-002: Zero-Dependency Pure-Java `hazri-core`
+- **Decision:** `backend/pom.xml` imports `org.springframework.boot:spring-boot-dependencies:4.2.0` in `<dependencyManagement>` instead of inheriting `spring-boot-starter-parent` directly for `hazri-core`. `hazri-core` declares **zero** compile-scope external dependencies (only `junit-jupiter` and `assertj-core` in `test` scope).
+- **Alternatives:** Adding Jackson or Guava to `hazri-core`, or letting `hazri-core` inherit Spring dependencies.
+- **Reason:** Strictly enforces §9 ("`hazri-core` has *zero* dependencies on Spring, JPA or Android") so the core verification engine, math, crypto signature check (`java.security`), rate limiter, and `SimulationMain` can be audited, tested, and explained independently in a Java OOPS viva.
+
+### D-003: JWT Signing & Verification via Spring Security OAuth2 Resource Server (Nimbus)
+- **Decision:** Use `spring-boot-starter-security-oauth2-resource-server` (`NimbusJwtEncoder` / `NimbusJwtDecoder` with HMAC-SHA256 using an env-configured >=256-bit secret) for stateless 15-minute access tokens, paired with opaque cryptographically random 30-day refresh tokens stored hashed (SHA-256 + pepper) in `refresh_tokens`.
+- **Alternatives:** Adding `jjwt` as an extra third-party dependency.
+- **Reason:** Nimbus JOSE+JWT is natively managed and integrated by Spring Security 7 (`spring-boot-starter-security-oauth2-resource-server`), avoids redundant JWT parsing stacks, enforces strict algorithm validation, and keeps refresh tokens revocable with reuse detection.
+
+### D-004: Android Gradle Plugin `9.5.3` + Gradle `9.7.1` in Pure Java Mode
+- **Decision:** Use AGP `9.5.3` with Gradle `9.7.1`, `compileSdk = 37` (Android 17), `targetSdk = 36`, `minSdk = 26`, Java 17 source/target compatibility, and `enableKotlin = false` in `app/build.gradle`.
+- **Alternatives:** AGP 8.x, `compileSdk = 36` with older library versions, or deprecated `android.builtInKotlin=false`.
+- **Reason:** §3 mandates latest stable Gradle + AGP (`9.5.3` / `9.7.1` verified on Google Maven) and pure Java (`no Kotlin, no Compose`). Current stable `androidx.biometric:1.4.0`, `androidx.core:1.19.1`, and `okhttp:5.5.1` require `compileSdk >= 37`, which is satisfied by Android 17 (`android-37.0`). Per-module `enableKotlin = false` replaces the deprecated global `android.builtInKotlin=false` flag.
+
+### D-005: Official Build Wrappers (`mvnw` & `gradlew`) Checked Into Repository
+- **Decision:** Include Maven Wrapper `3.9.9` (`backend/mvnw`, `backend/mvnw.cmd`) and Gradle Wrapper `9.7.1` (`android/gradlew`, `android/gradlew.bat`) in version control.
+- **Alternatives:** Requiring global `mvn` and `gradle` installations.
+- **Reason:** Guarantees reproducible builds in CI and on fresh developer machines (including this workspace where global `mvn`/`gradle` are not on `PATH`).
+
+### D-006: Single-Repo Initialization at Workspace Root on `main`
+- **Decision:** Initialized Git directly inside `c:\Users\anura\Downloads\Java Project` on branch `main` with remote `origin = https://github.com/aquasimp/JavaProject.git` (verified empty remote repository prior to initialization).
+- **Alternatives:** Cloning into a nested folder.
+- **Reason:** Matches the mandatory GitHub workspace rule that `Java Project` itself is the repository root and preserves the attached `HAZRI_PROMPT.md` at root as specified in §13.

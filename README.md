@@ -1,0 +1,66 @@
+# HAZRI — Proxy-Proof Classroom Attendance System (Java)
+
+> **हाज़िरी (Hazri)** is a defense-in-depth, multi-class college attendance platform built in Java with an **Android client**, a **Spring Boot backend** (the single source of truth), and a **zero-dependency pure-Java verification core** with an adversarial console simulator.
+
+---
+
+## Security Stance (Honest by Design)
+
+No attendance system is "unhackable". **Hazri** raises the cost of proxy attendance through layered verification:
+
+- **Never trust the client:** every verification rule and risk calculation runs exclusively on the server.
+- **No single signal decides:** attendance requires **knowledge** (rotating OTP) + **place** (GPS geofence + room-level BLE beacon / Wi-Fi fingerprint) + **device** (hardware-attested EC P-256 key) + **person** (per-use `BiometricPrompt` CryptoObject) + **time** (single-use 60 s server challenge).
+- **Anti-relay sensing:** a typed OTP can be forwarded on WhatsApp, whereas environment signals sensed directly by the app (BLE beacon tokens, Wi-Fi BSSID fingerprints, GPS samples) cannot be typed by a human — only forged by a modified app or specialized radio hardware, which hardware key attestation is designed to detect.
+- **Human in the loop & tamper-evident audit:** borderline attempts (`40 ≤ risk < 100`) are queued as `PENDING_REVIEW` for the teacher, manual overrides require a mandatory reason, and all security events enter a SHA-256 hash-chained append-only audit log.
+
+---
+
+## Architecture at a Glance
+
+- `backend/hazri-core`: Pure Java 21 domain & verification engine (`VerificationPipeline`, `OtpStrategy`, `GeoMath`, `WifiSimilarity`, `SlidingWindowRateLimiter`, `BunkCalculator`, `CsvEscaper`, `SimulationMain`). Zero Spring/JPA/Android dependencies.
+- `backend/hazri-server`: Spring Boot 4.2.0 REST API (`/api/v1`), Flyway schema (`H2` for dev/test, `PostgreSQL 16` for prod), Nimbus JWT + rotating refresh tokens, Android Key Attestation verifier (`STRICT` vs guarded `DEMO`), CSV/XLSX/PDF exports, scheduled cleanup jobs.
+- `android/`: Pure Java 17 Android app (`com.xnacro.hazri`, `minSdk 26`, Material 3, ViewBinding, Navigation Component, MVVM + manual `AppContainer`) for both **Student** and **Teacher** roles.
+- `docs/`: Architecture diagrams, threat model, security limits, ASVS-lite checklist, OOP mapping, viva Q&A, demo script, deployment guide, and privacy note.
+
+---
+
+## 5-Minute Quick Start
+
+> Current stage: **Phase 0 scaffold**. Full quick-start commands and demo credentials will be finalized as Phases 1–7 land.
+
+### Backend & Tests
+```powershell
+cd backend
+.\mvnw.cmd verify
+```
+```bash
+cd backend
+./mvnw verify
+```
+
+### Android Build & Unit Tests
+```powershell
+cd android
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+```bash
+cd android
+./gradlew testDebugUnitTest assembleDebug
+```
+
+---
+
+## Implementation Status (§14 & §15)
+
+| Area | Priority | Status | Notes |
+|---|---|---|---|
+| Repo scaffold, build pipeline & CI | `[MUST]` | Done (Phase 0) | Maven multi-module + Android Gradle + GH Actions |
+| Core verification engine & `SimulationMain` | `[MUST]` | In progress (Phase 1) | Pure Java 21, Appendix D scenarios |
+| Backend auth, RBAC, courses, rooms, sessions, audit chain | `[MUST]` | Planned (Phase 2) | Flyway + Spring Security + Nimbus JWT |
+| Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | Planned (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17` |
+| CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | Planned (Phase 4) | Formula-injection safe CSV |
+| Android Student flow (activate, bind, mark, bunk calculator) | `[MUST]` | Planned (Phases 5–6) | Keystore EC P-256 + BiometricPrompt + Sensing |
+| Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | Planned (Phase 7) | BLE advertiser + ETag 3s polling |
+| XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Planned (Phases 4, 7, 8) | Apache POI + OpenPDF |
+| Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | Planned (Phase 8) | All 11 docs + README sync |
+| Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Planned (Phase 9) | Feature-flagged, off by default |
