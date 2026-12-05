@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hazri-test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false
+
+hazri:
+  security:
+    mode: DEMO

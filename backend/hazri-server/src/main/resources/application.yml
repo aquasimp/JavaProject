@@ -3,20 +3,17 @@ spring:
     name: hazri-server
   profiles:
     default: dev
-  datasource:
-    url: jdbc:h2:mem:hazri;DB_CLOSE_DELAY=-1
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
   flyway:
-    enabled: false
+    enabled: true
+    locations: classpath:db/migration
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
 
 server:
   port: 8080
+  forward-headers-strategy: framework
 
 management:
   endpoints:
@@ -26,3 +23,75 @@ management:
   endpoint:
     health:
       show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+hazri:
+  security:
+    mode: DEMO
+    allow-credential-fallback: false
+    jwt:
+      access-ttl: 15m
+      refresh-ttl: 30d
+    otp:
+      default-step-seconds: 30
+      digits: 6
+      max-wrong-attempts: 5
+    challenge:
+      ttl-seconds: 60
+      min-dwell-millis: 2000
+    geofence:
+      default-radius-m: 50
+      hard-reject-radius-m: 120
+      anchor-max-accuracy-m: 50
+      anchor-strong-accuracy-m: 30
+      max-acceptable-accuracy-m: 50
+      accuracy-cap-m: 25
+      max-sample-age-ms: 15000
+      min-samples: 3
+      max-speed-mps: 8
+    room-proof:
+      ble:
+        step-seconds: 30
+        accept-previous-steps: 1
+        min-rssi: -95
+        scan-window-ms: 6000
+      wifi:
+        min-baseline-aps: 3
+        pass-similarity: 0.35
+        fail-similarity: 0.15
+        max-scan-age-ms: 20000
+    risk:
+      flag-threshold: 40
+      reject-threshold: 100
+    attestation:
+      allowed-package-name: com.xnacro.hazri
+      allowed-signing-cert-sha256: []
+      max-os-patch-age-months: 12
+      trust-anchors-path: classpath:attestation/roots/
+    rate-limit:
+      login-per-minute-per-ip: 10
+      challenge-per-minute-per-user: 6
+      attendance-per-minute-per-user: 6
+    secrets:
+      jwt-secret: ${HAZRI_JWT_SECRET:dev-only-jwt-secret-change-me-at-least-32-bytes-long!!}
+      crypto-master-key: ${HAZRI_CRYPTO_MASTER_KEY:ZGV2LW9ubHktMzItYnl0ZS1hZXMtZ2NtLWtleS0wMDAx}
+      hash-pepper: ${HAZRI_HASH_PEPPER:dev-only-pepper-change-me-before-prod}
+    cors:
+      allowed-origins: []
+  attendance:
+    default-marking-window-minutes: 10
+    default-late-after-minutes: 5
+    defaulter-threshold-percent: 75
+  privacy:
+    raw-location-retention-days: 30
+  features:
+    qr-otp-enabled: false
+    projector-mode-enabled: false
+    teacher-totp-enabled: false
+    notifications-enabled: false
+  zone: Asia/Kolkata
