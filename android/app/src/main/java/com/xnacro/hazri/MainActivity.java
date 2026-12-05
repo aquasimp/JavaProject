@@ -5,6 +5,9 @@ import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -18,7 +21,7 @@ import java.util.Set;
 
 /**
  * Main single-activity host for the Hazri Android client, coordinating Navigation Component,
- * global session-expiry redirect, and persistent DEMO security mode visibility (§10.1).
+ * bottom navigation tabs, global session-expiry redirect, and persistent DEMO mode visibility (§10.1).
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -34,6 +37,13 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         setSupportActionBar(binding.topAppBar);
 
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainRoot, (v, insets) -> {
+            Insets sys = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            binding.appBarLayout.setPadding(sys.left, sys.top, sys.right, 0);
+            v.setPadding(sys.left, 0, sys.right, sys.bottom);
+            return insets;
+        });
+
         NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment);
         if (navHost == null) {
@@ -46,15 +56,24 @@ public class MainActivity extends AppCompatActivity {
                 R.id.welcomeAuthFragment,
                 R.id.deviceSetupFragment,
                 R.id.studentHomeFragment,
+                R.id.studentAttendanceFragment,
+                R.id.studentProfileFragment,
                 R.id.teacherHomeFragment
         ));
         appBarConfiguration = new AppBarConfiguration.Builder(topLevel).build();
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
+        NavigationUI.setupWithNavController(binding.bottomNavStudent, navController);
 
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
             int id = destination.getId();
-            boolean hideToolbar = id == R.id.launcherFragment || id == R.id.welcomeAuthFragment;
+            boolean hideToolbar = id == R.id.launcherFragment
+                    || id == R.id.welcomeAuthFragment;
             binding.topAppBar.setVisibility(hideToolbar ? View.GONE : View.VISIBLE);
+
+            boolean showStudentTabs = id == R.id.studentHomeFragment
+                    || id == R.id.studentAttendanceFragment
+                    || id == R.id.studentProfileFragment;
+            binding.bottomNavStudent.setVisibility(showStudentTabs ? View.VISIBLE : View.GONE);
             refreshDemoBanner();
         });
 

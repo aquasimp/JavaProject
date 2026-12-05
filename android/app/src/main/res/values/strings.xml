@@ -87,6 +87,16 @@
     <string name="privacy_body">Hazri reads your location, Wi-Fi scan, and BLE beacon only when you tap Mark Attendance (never in the background). Wi-Fi router IDs are hashed with a server pepper, teachers see only evidence summaries instead of raw coordinates, and raw GPS samples are automatically deleted after 30 days.</string>
     <string name="btn_rebind_device">Re-bind / Change Device</string>
     <string name="btn_language_toggle">Switch Language (EN / हिन्दी)</string>
+    <string name="privacy_consent_checkbox">I understand Hazri collects foreground location, Wi-Fi scan, and BLE beacon signals only when marking attendance.</string>
+    <string name="student_history_header">Recent Session History</string>
+    <string name="no_history_yet">No past attendance records yet.</string>
+    <string name="no_courses_enrolled">You are not enrolled in any courses yet.</string>
+    <string name="bunk_course_hint">Select Course</string>
+    <string name="bunk_calculate_btn">Recalculate</string>
+    <string name="mark_outcome_section">Submission Outcome</string>
+    <string name="mark_open_location_settings">Open Location Settings</string>
+    <string name="device_key_label">Hardware Key ID</string>
+    <string name="device_trust_label">Attestation Level</string>
     <string name="btn_logout">Sign Out</string>
 
     <!-- Teacher Flow -->

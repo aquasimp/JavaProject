@@ -65,7 +65,57 @@
     <fragment
         android:id="@+id/studentHomeFragment"
         android:name="com.xnacro.hazri.ui.student.StudentHomeFragment"
-        android:label="@string/student_home_title" />
+        android:label="@string/student_home_title">
+        <action
+            android:id="@+id/action_student_home_to_mark"
+            app:destination="@id/markAttendanceFragment" />
+        <action
+            android:id="@+id/action_student_home_to_attendance"
+            app:destination="@id/studentAttendanceFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/markAttendanceFragment"
+        android:name="com.xnacro.hazri.ui.student.MarkAttendanceFragment"
+        android:label="@string/mark_title">
+        <argument
+            android:name="sessionId"
+            app:argType="string" />
+        <argument
+            android:name="courseCode"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="courseName"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="otpMode"
+            app:argType="string"
+            android:defaultValue="ROTATING_60S" />
+        <argument
+            android:name="bleRequired"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <argument
+            android:name="securityLevel"
+            app:argType="string"
+            android:defaultValue="MEDIUM" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/studentAttendanceFragment"
+        android:name="com.xnacro.hazri.ui.student.StudentAttendanceFragment"
+        android:label="@string/nav_attendance" />
+
+    <fragment
+        android:id="@+id/studentProfileFragment"
+        android:name="com.xnacro.hazri.ui.student.StudentProfileFragment"
+        android:label="@string/profile_title">
+        <action
+            android:id="@+id/action_profile_to_device_setup"
+            app:destination="@id/deviceSetupFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/teacherHomeFragment"

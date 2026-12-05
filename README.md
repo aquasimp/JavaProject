@@ -60,8 +60,8 @@ cd android
 | Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | Done (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17`, rate limit, startup guard |
 | CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | Done (Phase 4) | Formula-injection safe CSV, Postgres 16 + Docker verified |
 | Android auth & Keystore device binding (Phase 5) | `[MUST]` | Done (Phase 5) | Material 3 + Retrofit/OkHttp + Keystore EC P-256 + 10 JVM tests |
-| Android Student flow (mark attendance, sensing, bunk math) | `[MUST]` | In progress (Phase 6) | Next: GPS/Wi-Fi/BLE sensing, Mark Attendance, analytics |
-| Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | Planned (Phase 7) | BLE advertiser + ETag 3s polling |
+| Android Student flow (mark attendance, sensing, bunk math) | `[MUST]` | Done (Phase 6) | GPS/Wi-Fi/BLE sensing, FLAG_SECURE, BiometricPrompt, BunkMath |
+| Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | In progress (Phase 7) | Next: Teacher courses, sessions, live monitor, exports |
 | XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Partial (Backend Done, Android Planned) | Apache POI 6.0.0 + OpenPDF 3.0.7 + Timetable API |
 | Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | Planned (Phase 8) | All 11 docs + README sync |
 | Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Planned (Phase 9) | Feature-flagged, off by default |
