@@ -55,8 +55,8 @@ cd android
 | Area | Priority | Status | Notes |
 |---|---|---|---|
 | Repo scaffold, build pipeline & CI | `[MUST]` | Done (Phase 0) | Maven multi-module + Android Gradle + GH Actions |
-| Core verification engine & `SimulationMain` | `[MUST]` | In progress (Phase 1) | Pure Java 21, Appendix D scenarios |
-| Backend auth, RBAC, courses, rooms, sessions, audit chain | `[MUST]` | Planned (Phase 2) | Flyway + Spring Security + Nimbus JWT |
+| Core verification engine & `SimulationMain` | `[MUST]` | Done (Phase 1) | Pure Java 21, >=85% JaCoCo gate, 19/19 Appendix D PASS |
+| Backend auth, RBAC, courses, rooms, sessions, audit chain | `[MUST]` | In progress (Phase 2) | Flyway + Spring Security + Nimbus JWT |
 | Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | Planned (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17` |
 | CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | Planned (Phase 4) | Formula-injection safe CSV |
 | Android Student flow (activate, bind, mark, bunk calculator) | `[MUST]` | Planned (Phases 5–6) | Keystore EC P-256 + BiometricPrompt + Sensing |
