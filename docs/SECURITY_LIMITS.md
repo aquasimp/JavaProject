@@ -17,5 +17,5 @@
 
 ## 4. Environmental Noise & Privacy Trade-offs
 - **GPS Multipath Indoors:** Concrete classrooms degrade horizontal accuracy; `GpsLocationRule` computes per-axis medians across 3–8 fixes, subtracts accuracy capped at `25 m`, and maps the outer `50 m–120 m` band to `PENDING_REVIEW` (`LOCATION_UNCERTAIN`) rather than immediate silent rejection.
-- **Wi-Fi BSSID Hashing:** Client devices cannot perform MAC rotation protection against nearby routers, and Android throttles background Wi-Fi `startScan()`; Hazri only hashes server-side with `HAZRI_HASH_PEPPER` and treats cached recent OS scan results (`<= 120s` age) conservatively.
+- **Wi-Fi BSSID Hashing:** Client devices cannot perform MAC rotation protection against nearby routers, and Android throttles background Wi-Fi `startScan()`; Hazri only hashes server-side with `HAZRI_HASH_PEPPER` and treats cached recent OS scan results (`<= 20s` age via `wifi.max-scan-age-ms: 20000`) conservatively.
 - **Play Integrity API:** Not bundled with live Google Play Console credentials in this self-contained repository; `IntegrityChecker` supplies advisory device flags inside the signed payload while server `STRICT` security anchors on verified Android Key Attestation hardware certificates.
