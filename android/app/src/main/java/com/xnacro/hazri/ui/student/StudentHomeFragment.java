@@ -96,7 +96,7 @@ public class StudentHomeFragment extends Fragment {
                 args.putString("sessionId", session.id);
                 args.putString("courseCode", session.courseCode != null ? session.courseCode : "");
                 args.putString("courseName", session.courseName != null ? session.courseName : "");
-                args.putString("otpMode", session.otpMode != null ? session.otpMode : "ROTATING_60S");
+                args.putString("otpMode", session.otpMode != null ? session.otpMode : "ROTATING");
                 args.putBoolean("bleRequired", session.bleRequired);
                 args.putString("securityLevel", session.securityLevel != null ? session.securityLevel : "MEDIUM");
                 NavHostFragment.findNavController(this).navigate(R.id.action_student_home_to_mark, args);

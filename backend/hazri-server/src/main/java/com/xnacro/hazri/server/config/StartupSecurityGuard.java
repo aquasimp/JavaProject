@@ -50,6 +50,9 @@ public class StartupSecurityGuard {
         if (properties.security().mode() != SecurityMode.STRICT) {
             throw new IllegalStateException("SECURITY VIOLATION: hazri.security.mode must be STRICT under prod profile");
         }
+        if (properties.security().allowCredentialFallback()) {
+            throw new IllegalStateException("SECURITY VIOLATION: hazri.security.allow-credential-fallback must be false under prod profile");
+        }
         HazriProperties.Security.Secrets secrets = properties.security().secrets();
         if (isWeakOrDefault(secrets.jwtSecret(), DEFAULT_JWT, 32)) {
             throw new IllegalStateException("SECURITY VIOLATION: HAZRI_JWT_SECRET missing, too short (<32), or default in prod");

@@ -79,7 +79,7 @@ public class DeviceSetupViewModel extends AndroidViewModel {
         container.deviceRepository.fetchMyDevice(res -> {
             loading.setValue(false);
             if (res.success && res.data != null) {
-                lastBinding = res.data;
+                lastBinding = "NONE".equalsIgnoreCase(res.data.status) ? null : res.data;
             } else if (!"DEVICE_NOT_BOUND".equals(res.errorCode) && !"NOT_FOUND".equals(res.errorCode)) {
                 errorMessage.setValue(res.errorMessage != null ? res.errorMessage : getApplication().getString(R.string.rc_generic));
             } else {

@@ -49,7 +49,7 @@
     <string name="today_timetable_header">Today\'s Timetable</string>
     <string name="no_timetable_today">No scheduled classes for today.</string>
     <string name="my_courses_header">Attendance Standing</string>
-    <string name="warning_below_75">Below 75%% requirement</string>
+    <string name="warning_below_75">Below 75% requirement</string>
     <string name="nav_home">Home</string>
     <string name="nav_attendance">Attendance</string>
     <string name="nav_profile">Profile</string>
@@ -74,9 +74,9 @@
     <string name="outcome_rejected">Attendance Not Accepted</string>
 
     <string name="bunk_calc_title">Bunk &amp; Catch-Up Calculator</string>
-    <string name="bunk_held_label">Held Classes (T)</string>
+    <string name="bunk_held_label">Held (T)</string>
     <string name="bunk_attended_label">Attended (A)</string>
-    <string name="bunk_target_label">Target %% (P)</string>
+    <string name="bunk_target_label">Target % (P)</string>
     <string name="bunk_can_miss">Safe: you can still miss %1$d class(es).</string>
     <string name="bunk_must_attend">Attend %1$d class(es) in a row to reach %2$d%%.</string>
     <string name="bunk_not_recoverable">Not recoverable to 100%% after missing a class.</string>
@@ -110,6 +110,31 @@
     <string name="security_meter_high">Security Meter: HIGH — Room-level proof + Rotating OTP active</string>
     <string name="security_meter_medium">Security Meter: MEDIUM — GPS + Rotating OTP (no room-level proof)</string>
     <string name="security_meter_low">Security Meter: LOW — Weak anchor or Static OTP; consider enabling BLE or using a calibrated room</string>
+    <string name="teacher_courses_header">My Courses</string>
+    <string name="no_teacher_courses">No courses yet. Create your first course above.</string>
+    <string name="course_detail_title">Course &amp; Roster</string>
+    <string name="btn_add_student">Add Student</string>
+    <string name="btn_import_csv">Import CSV Roster</string>
+    <string name="btn_add_timetable">Add Timetable Slot</string>
+    <string name="btn_analytics_reports">Analytics &amp; Export</string>
+    <string name="btn_share_activation_codes">Share Activation Codes</string>
+    <string name="start_session_title">Start Attendance Session</string>
+    <string name="btn_capture_location_sensors">Capture Classroom Location &amp; Wi-Fi</string>
+    <string name="btn_open_session">Open Session</string>
+    <string name="live_monitor_title">Live Session Monitor</string>
+    <string name="btn_close_session">Close</string>
+    <string name="btn_extend_5m">+5 Min</string>
+    <string name="btn_cancel_session">Cancel</string>
+    <string name="btn_exit_present">Back to Roster</string>
+    <string name="btn_approve">Approve</string>
+    <string name="btn_reject">Reject</string>
+    <string name="btn_override">Override</string>
+    <string name="export_csv">CSV</string>
+    <string name="export_xlsx">XLSX</string>
+    <string name="export_pdf">PDF</string>
+    <string name="btn_new_room">New Room</string>
+    <string name="btn_calibrate_here">Calibrate With Current Location</string>
+    <string name="no_pending_devices">No pending device-change requests.</string>
 
     <!-- ReasonCode Student-Safe Messages (§5.9, Appendix B) -->
     <string name="rc_session_not_open">This class isn\'t taking attendance right now.</string>

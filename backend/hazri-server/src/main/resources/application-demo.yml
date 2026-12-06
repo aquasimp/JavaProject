@@ -13,3 +13,9 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+hazri:
+  security:
+    # Demo profile permits screen-lock PIN/pattern fallback for emulators without enrolled biometrics;
+    # forbidden under prod profile by StartupSecurityGuard.
+    allow-credential-fallback: true

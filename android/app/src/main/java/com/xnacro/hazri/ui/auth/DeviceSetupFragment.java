@@ -132,7 +132,7 @@ public class DeviceSetupFragment extends Fragment {
             ((MainActivity) getActivity()).refreshDemoBanner();
         }
 
-        if (state.serverBinding == null) {
+        if (state.serverBinding == null || "NONE".equalsIgnoreCase(state.serverBinding.status)) {
             applyStatusStyle(R.string.status_device_none, R.color.status_pending_bg, R.color.status_pending_fg);
             binding.btnContinueHome.setVisibility(View.GONE);
             binding.btnBindDevice.setVisibility(View.VISIBLE);
@@ -141,7 +141,8 @@ public class DeviceSetupFragment extends Fragment {
             applyStatusStyle(R.string.status_device_active, R.color.status_present_bg, R.color.status_present_fg);
             binding.btnContinueHome.setVisibility(View.VISIBLE);
             binding.btnBindDevice.setVisibility(View.GONE);
-        } else if ("PENDING_APPROVAL".equalsIgnoreCase(state.serverBinding.status)) {
+        } else if ("PENDING".equalsIgnoreCase(state.serverBinding.status)
+                || "PENDING_APPROVAL".equalsIgnoreCase(state.serverBinding.status)) {
             applyStatusStyle(R.string.status_device_pending, R.color.status_late_bg, R.color.status_late_fg);
             binding.btnContinueHome.setVisibility(View.GONE);
             binding.btnBindDevice.setVisibility(View.GONE);

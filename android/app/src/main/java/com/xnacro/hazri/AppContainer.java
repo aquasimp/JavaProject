@@ -7,6 +7,7 @@ import com.xnacro.hazri.data.remote.HazriApiService;
 import com.xnacro.hazri.data.repo.AuthRepository;
 import com.xnacro.hazri.data.repo.DeviceRepository;
 import com.xnacro.hazri.data.repo.StudentRepository;
+import com.xnacro.hazri.data.repo.TeacherRepository;
 import com.xnacro.hazri.security.AttestationHelper;
 import com.xnacro.hazri.security.BiometricSigner;
 import com.xnacro.hazri.security.IntegrityChecker;
@@ -40,6 +41,7 @@ public final class AppContainer {
     public final AuthRepository authRepository;
     public final DeviceRepository deviceRepository;
     public final StudentRepository studentRepository;
+    public final TeacherRepository teacherRepository;
 
     public AppContainer(Context context) {
         Context appCtx = context.getApplicationContext();
@@ -58,6 +60,7 @@ public final class AppContainer {
         this.authRepository = new AuthRepository(this::apiService, tokenStore, keystoreManager, executors);
         this.deviceRepository = new DeviceRepository(this::apiService, tokenStore, attestationHelper, executors);
         this.studentRepository = new StudentRepository(this::apiService, executors);
+        this.teacherRepository = new TeacherRepository(this::apiService, executors);
     }
 
     public synchronized void rebuildApiClient() {

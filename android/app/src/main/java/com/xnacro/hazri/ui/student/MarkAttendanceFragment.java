@@ -66,7 +66,7 @@ public class MarkAttendanceFragment extends Fragment {
         sessionId = args != null ? args.getString("sessionId", "") : "";
         String courseCode = args != null ? args.getString("courseCode", "") : "";
         String courseName = args != null ? args.getString("courseName", "") : "";
-        String otpMode = args != null ? args.getString("otpMode", "ROTATING_60S") : "ROTATING_60S";
+        String otpMode = args != null ? args.getString("otpMode", "ROTATING") : "ROTATING";
         String secLevel = args != null ? args.getString("securityLevel", "MEDIUM") : "MEDIUM";
         boolean bleReq = args != null && args.getBoolean("bleRequired", false);
 

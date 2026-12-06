@@ -92,7 +92,7 @@
         <argument
             android:name="otpMode"
             app:argType="string"
-            android:defaultValue="ROTATING_60S" />
+            android:defaultValue="ROTATING" />
         <argument
             android:name="bleRequired"
             app:argType="boolean"
@@ -120,7 +120,114 @@
     <fragment
         android:id="@+id/teacherHomeFragment"
         android:name="com.xnacro.hazri.ui.teacher.TeacherHomeFragment"
-        android:label="@string/teacher_home_title" />
+        android:label="@string/teacher_home_title">
+        <action
+            android:id="@+id/action_teacher_home_to_course_detail"
+            app:destination="@id/teacherCourseDetailFragment" />
+        <action
+            android:id="@+id/action_teacher_home_to_start_session"
+            app:destination="@id/startSessionFragment" />
+        <action
+            android:id="@+id/action_teacher_home_to_live_monitor"
+            app:destination="@id/liveSessionMonitorFragment" />
+        <action
+            android:id="@+id/action_teacher_home_to_analytics"
+            app:destination="@id/teacherAnalyticsFragment" />
+        <action
+            android:id="@+id/action_teacher_home_to_device_approvals"
+            app:destination="@id/deviceApprovalsFragment" />
+        <action
+            android:id="@+id/action_teacher_home_to_room_calibration"
+            app:destination="@id/roomCalibrationFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherCourseDetailFragment"
+        android:name="com.xnacro.hazri.ui.teacher.TeacherCourseDetailFragment"
+        android:label="@string/course_detail_title">
+        <argument
+            android:name="courseId"
+            app:argType="string" />
+        <argument
+            android:name="courseCode"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="courseName"
+            app:argType="string"
+            android:defaultValue="" />
+        <action
+            android:id="@+id/action_course_detail_to_start_session"
+            app:destination="@id/startSessionFragment" />
+        <action
+            android:id="@+id/action_course_detail_to_live_monitor"
+            app:destination="@id/liveSessionMonitorFragment" />
+        <action
+            android:id="@+id/action_course_detail_to_analytics"
+            app:destination="@id/teacherAnalyticsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/startSessionFragment"
+        android:name="com.xnacro.hazri.ui.teacher.StartSessionFragment"
+        android:label="@string/start_session_title">
+        <argument
+            android:name="courseId"
+            app:argType="string" />
+        <argument
+            android:name="courseLabel"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="defaultRoomId"
+            app:argType="string"
+            android:defaultValue="" />
+        <action
+            android:id="@+id/action_start_session_to_live_monitor"
+            app:destination="@id/liveSessionMonitorFragment"
+            app:popUpTo="@id/startSessionFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/liveSessionMonitorFragment"
+        android:name="com.xnacro.hazri.ui.teacher.LiveSessionMonitorFragment"
+        android:label="@string/live_monitor_title">
+        <argument
+            android:name="sessionId"
+            app:argType="string" />
+        <argument
+            android:name="courseLabel"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="startInPresentMode"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherAnalyticsFragment"
+        android:name="com.xnacro.hazri.ui.teacher.TeacherAnalyticsFragment"
+        android:label="@string/btn_analytics_reports">
+        <argument
+            android:name="courseId"
+            app:argType="string" />
+        <argument
+            android:name="courseLabel"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/deviceApprovalsFragment"
+        android:name="com.xnacro.hazri.ui.teacher.DeviceApprovalsFragment"
+        android:label="@string/btn_device_approvals" />
+
+    <fragment
+        android:id="@+id/roomCalibrationFragment"
+        android:name="com.xnacro.hazri.ui.teacher.RoomCalibrationFragment"
+        android:label="@string/btn_room_calibration" />
 
     <action
         android:id="@+id/action_global_to_welcome"

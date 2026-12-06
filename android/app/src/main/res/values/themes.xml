@@ -20,4 +20,9 @@
         <item name="cardCornerRadius">16dp</item>
         <item name="cardElevation">1dp</item>
     </style>
+
+    <style name="Theme.Hazri.ToolbarOverlay" parent="">
+        <item name="colorControlNormal">@color/hazri_on_primary</item>
+        <item name="android:textColorPrimary">@color/hazri_on_primary</item>
+    </style>
 </resources>

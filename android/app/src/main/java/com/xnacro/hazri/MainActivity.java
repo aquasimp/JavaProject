@@ -1,11 +1,14 @@
 package com.xnacro.hazri;
 
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
@@ -74,6 +77,7 @@ public class MainActivity extends AppCompatActivity {
                     || id == R.id.studentAttendanceFragment
                     || id == R.id.studentProfileFragment;
             binding.bottomNavStudent.setVisibility(showStudentTabs ? View.VISIBLE : View.GONE);
+            tintToolbarIconsWhite();
             refreshDemoBanner();
         });
 
@@ -104,5 +108,20 @@ public class MainActivity extends AppCompatActivity {
         }
         boolean demo = appContainer().tokenStore.isDemoSecurityMode();
         binding.demoBanner.setVisibility(demo ? View.VISIBLE : View.GONE);
+    }
+
+    private void tintToolbarIconsWhite() {
+        Drawable nav = binding.topAppBar.getNavigationIcon();
+        if (nav != null) {
+            Drawable wrapped = DrawableCompat.wrap(nav.mutate());
+            DrawableCompat.setTint(wrapped, Color.WHITE);
+            binding.topAppBar.setNavigationIcon(wrapped);
+        }
+        Drawable overflow = binding.topAppBar.getOverflowIcon();
+        if (overflow != null) {
+            Drawable wrapped = DrawableCompat.wrap(overflow.mutate());
+            DrawableCompat.setTint(wrapped, Color.WHITE);
+            binding.topAppBar.setOverflowIcon(wrapped);
+        }
     }
 }
