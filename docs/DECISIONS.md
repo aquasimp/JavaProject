@@ -38,3 +38,13 @@ This log records every architectural, dependency, and security trade-off made wh
 - **Decision:** Pin `com.github.librepdf:openpdf` to `3.0.7` (with package `org.openpdf.text.*`) instead of `4.0.0`.
 - **Alternatives:** Using OpenPDF `4.0.0` (which targets Java 25 bytecode version 69.0) or switching to a different PDF library.
 - **Reason:** `openpdf:4.0.0` compiles to classfile version 69.0 (Java 25), which is incompatible with our fixed Java 21 LTS toolchain (classfile 65.0). `3.0.7` is the latest Java-21-compatible stable release of OpenPDF.
+
+### D-008: Demo Profile PIN-Fallback Permission Guarded by `StartupSecurityGuard`
+- **Decision:** Allow PIN/pattern device-credential fallback (`hazri.security.allow-credential-fallback: true`) exclusively inside `application-demo.yml`, keeping both `application.yml` (default) and `application-prod.yml` strictly `false`, enforced by `StartupSecurityGuard` under the `prod` profile.
+- **Alternatives:** Requiring hardware biometric enrollment on every developer emulator.
+- **Reason:** Standard Android emulators and low-cost student lab phones may lack a hardware fingerprint sensor during evaluation; `BiometricRule` still levies an honest `+25` soft-risk penalty (`DEVICE_CREDENTIAL_USED`), and `StartupSecurityGuard` refuses production boot if enabled.
+
+### D-009: Dual Foreground GPS Collection (`FusedLocationProviderClient` + `LocationManager.GPS_PROVIDER`)
+- **Decision:** Register temporary foreground listeners on both Google Play Services `FusedLocationProviderClient` and Android `LocationManager.GPS_PROVIDER` inside `LocationCollector`, collecting up to 5 genuine fixes within 4.2 seconds.
+- **Alternatives:** Relying solely on `FusedLocationProviderClient`, which coalesces stationary/mocked GNSS updates past 4 seconds on some devices and emulators.
+- **Reason:** Delivers genuine OS location samples promptly inside lecture halls without fabricating synthetic duplicates (which `LocationSpoofRule` properly flags).

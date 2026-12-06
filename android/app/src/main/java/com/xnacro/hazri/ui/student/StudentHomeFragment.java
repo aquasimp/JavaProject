@@ -29,6 +29,8 @@ public class StudentHomeFragment extends Fragment {
 
     private FragmentStudentHomeBinding binding;
     private StudentHomeViewModel viewModel;
+    private boolean showWeeklyTimetable = false;
+    private StudentHomeViewModel.UiState latestState;
 
     @Nullable
     @Override
@@ -46,7 +48,17 @@ public class StudentHomeFragment extends Fragment {
         viewModel.getRefreshing().observe(getViewLifecycleOwner(), refreshing ->
                 binding.studentHomeRefresh.setRefreshing(Boolean.TRUE.equals(refreshing)));
 
-        viewModel.getUiState().observe(getViewLifecycleOwner(), this::renderState);
+        binding.btnToggleTimetableScope.setOnClickListener(v -> {
+            showWeeklyTimetable = !showWeeklyTimetable;
+            if (latestState != null) {
+                renderTodayTimetable(latestState);
+            }
+        });
+
+        viewModel.getUiState().observe(getViewLifecycleOwner(), state -> {
+            latestState = state;
+            renderState(state);
+        });
         viewModel.loadHome();
     }
 
@@ -106,18 +118,31 @@ public class StudentHomeFragment extends Fragment {
     }
 
     private void renderTodayTimetable(StudentHomeViewModel.UiState state) {
+        binding.txtTimetableHeader.setText(showWeeklyTimetable
+                ? R.string.weekly_timetable_header
+                : R.string.today_timetable_header);
+        binding.btnToggleTimetableScope.setText(showWeeklyTimetable
+                ? R.string.btn_view_today
+                : R.string.btn_view_week);
+
         binding.todayTimetableContainer.removeAllViews();
-        if (state.todaySlots == null || state.todaySlots.isEmpty()) {
+        java.util.List<CourseRoomDtos.TimetableSlotResponse> slots = showWeeklyTimetable
+                ? state.weeklySlots
+                : state.todaySlots;
+        if (slots == null || slots.isEmpty()) {
             binding.txtNoTimetable.setVisibility(View.VISIBLE);
             return;
         }
         binding.txtNoTimetable.setVisibility(View.GONE);
-        for (CourseRoomDtos.TimetableSlotResponse slot : state.todaySlots) {
+        for (CourseRoomDtos.TimetableSlotResponse slot : slots) {
             TextView tv = new TextView(requireContext());
             tv.setPadding(24, 18, 24, 18);
             tv.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.hazri_surface_card));
+            String dayPrefix = showWeeklyTimetable && slot.dayOfWeek != null
+                    ? slot.dayOfWeek.substring(0, Math.min(3, slot.dayOfWeek.length())).toUpperCase(Locale.US) + "  "
+                    : "";
             String roomLabel = slot.roomName != null ? " • " + slot.roomName : "";
-            tv.setText(slot.startTime + "–" + slot.endTime + "  " + slot.courseCode + " — " + slot.courseName + roomLabel);
+            tv.setText(dayPrefix + slot.startTime + "–" + slot.endTime + "  " + slot.courseCode + " — " + slot.courseName + roomLabel);
             binding.todayTimetableContainer.addView(tv);
         }
     }

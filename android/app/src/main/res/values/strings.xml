@@ -47,6 +47,9 @@
     <string name="no_live_sessions">No live attendance sessions right now. Pull down to refresh.</string>
     <string name="btn_mark_attendance">Mark Attendance</string>
     <string name="today_timetable_header">Today\'s Timetable</string>
+    <string name="weekly_timetable_header">Weekly Timetable</string>
+    <string name="btn_view_week">Full Week</string>
+    <string name="btn_view_today">Today</string>
     <string name="no_timetable_today">No scheduled classes for today.</string>
     <string name="my_courses_header">Attendance Standing</string>
     <string name="warning_below_75">Below 75% requirement</string>

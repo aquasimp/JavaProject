@@ -21,6 +21,9 @@ jobs:
       - name: Run Maven verify
         working-directory: backend
         run: ./mvnw -B verify
+      - name: Run Appendix D Adversarial Simulator
+        working-directory: backend
+        run: ./mvnw -B -pl hazri-core exec:java -Dexec.mainClass=com.xnacro.hazri.core.sim.SimulationMain
 
   android:
     name: Android Unit Tests & Debug APK

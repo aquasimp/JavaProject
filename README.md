@@ -26,9 +26,7 @@ No attendance system is "unhackable". **Hazri** raises the cost of proxy attenda
 
 ## 5-Minute Quick Start
 
-> Current stage: **Phase 0 scaffold**. Full quick-start commands and demo credentials will be finalized as Phases 1–7 land.
-
-### Backend & Tests
+### 1. Run Backend Build, Unit Tests & JaCoCo Gate
 ```powershell
 cd backend
 .\mvnw.cmd verify
@@ -38,15 +36,57 @@ cd backend
 ./mvnw verify
 ```
 
-### Android Build & Unit Tests
+### 2. Run Appendix D Console Simulator (19 Adversarial Scenarios)
+```powershell
+backend\mvnw.cmd -f backend\pom.xml -pl hazri-core test-compile exec:java "-Dexec.mainClass=com.xnacro.hazri.core.sim.SimulationMain"
+```
+
+### 3. Run Spring Boot Server (`demo` Profile on Port `8080`)
+```powershell
+backend\mvnw.cmd -f backend\pom.xml -pl hazri-server -am package -DskipTests
+java -jar backend\hazri-server\target\hazri-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=demo
+```
+*(Or via Docker Compose + PostgreSQL 16: `docker compose up -d --build` -> check `http://localhost:8080/actuator/health`.)*
+
+### 4. Android Build & Unit Tests
 ```powershell
 cd android
-.\gradlew.bat testDebugUnitTest assembleDebug
+.\gradlew.bat testDebugUnitTest assembleDebug --no-daemon
 ```
 ```bash
 cd android
-./gradlew testDebugUnitTest assembleDebug
+./gradlew testDebugUnitTest assembleDebug --no-daemon
 ```
+
+---
+
+## Demo Credentials (`--spring.profiles.active=demo`)
+
+| Role | Identifier | Password / Code | Notes |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@hazri.edu.in` | `Admin@Hazri2026!` | Admin governance |
+| **Teacher (Owner)** | `anita.sharma@hazri.edu.in` | `Teacher@Hazri2026!` | Owns `CS102` + room `LH-204` |
+| **Teacher (Co-Teacher)** | `rajesh.verma@hazri.edu.in` | `Teacher@Hazri2026!` | Co-teacher on `CS102` |
+| **Student 1..29** | `26CSE001` .. `26CSE029` | Activation code `HAZR0001` .. `HAZR0029` | `26CSE001` starts at `2/3` (`66.7%`) |
+
+*(See [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) for the live step-by-step walkthrough and [`docs/TESTING_ON_EMULATOR.md`](docs/TESTING_ON_EMULATOR.md) for emulator GPS/PIN setup.)*
+
+---
+
+## Documentation Index
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System boundaries, verification flow & domain schema
+- [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — Proxy & spoofing threat taxonomy and mitigations
+- [`docs/SECURITY_LIMITS.md`](docs/SECURITY_LIMITS.md) — Honest physical/OS boundaries & `DEMO` vs `STRICT`
+- [`docs/SECURITY_CHECKLIST.md`](docs/SECURITY_CHECKLIST.md) — ASVS-style security control audit
+- [`docs/OOP_CONCEPTS.md`](docs/OOP_CONCEPTS.md) — Java OOP pillars and GoF design patterns mapped to classes
+- [`docs/VIVA_QA.md`](docs/VIVA_QA.md) — 40 engineering viva questions & reference answers
+- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — Live demo walkthrough & commands
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Campus reverse-proxy TLS, signing pinning & Docker prod setup
+- [`docs/TESTING_ON_EMULATOR.md`](docs/TESTING_ON_EMULATOR.md) — Android emulator vs hardware parity guide
+- [`docs/PRIVACY.md`](docs/PRIVACY.md) — Minimal data collection, BSSID peppering & 30-day GPS purge
+- [`docs/API.md`](docs/API.md) & [`docs/openapi.json`](docs/openapi.json) — REST `/api/v1` specification
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) — Architecture Decision Records (`D-001`–`D-009`)
 
 ---
 
@@ -59,9 +99,9 @@ cd android
 | Backend auth, RBAC, courses, rooms, sessions, audit chain | `[MUST]` | Done (Phase 2) | Flyway + Spring Security + Nimbus JWT + MockMvc tests |
 | Attendance flow, Key Attestation (`STRICT`/`DEMO`), live monitor | `[MUST]` | Done (Phase 3) | Bouncy Castle OID `1.3.6.1.4.1.11129.2.1.17`, rate limit, startup guard |
 | CSV export, scheduled retention/auto-close, seed data, Docker | `[MUST]` | Done (Phase 4) | Formula-injection safe CSV, Postgres 16 + Docker verified |
-| Android auth & Keystore device binding (Phase 5) | `[MUST]` | Done (Phase 5) | Material 3 + Retrofit/OkHttp + Keystore EC P-256 + 10 JVM tests |
+| Android auth & Keystore device binding (Phase 5) | `[MUST]` | Done (Phase 5) | Material 3 + Retrofit/OkHttp + Keystore EC P-256 + JVM unit tests |
 | Android Student flow (mark attendance, sensing, bunk math) | `[MUST]` | Done (Phase 6) | GPS/Wi-Fi/BLE sensing, FLAG_SECURE, BiometricPrompt, BunkMath |
 | Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | Done (Phase 7) | BLE advertiser + ETag 3s polling + CSV/XLSX/PDF FileProvider export |
-| XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Done (Phase 7–8) | Apache POI 6.0.0 + OpenPDF 3.0.7 + Timetable & Room Calibration UI |
-| Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | In progress (Phase 8) | Next: Hindi strings, accessibility, all 11 docs |
-| Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Planned (Phase 9) | Feature-flagged, off by default |
+| XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Done (Phase 7–8) | Apache POI 6.0.0 + OpenPDF 3.0.7 + Today/Weekly Timetable & Room Calibration UI |
+| Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | Done (Phase 8) | Full Hindi `values-hi`, night theme, pull-to-refresh, all 11 docs + OpenAPI |
+| Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Planned (Phase 9) | Feature-flagged (`hazri.features.*`), off by default |

@@ -28,6 +28,7 @@ public class StudentHomeViewModel extends AndroidViewModel {
         public final String greetingName;
         public final List<AttendanceSessionDtos.ActiveStudentSessionResponse> liveSessions;
         public final List<CourseRoomDtos.TimetableSlotResponse> todaySlots;
+        public final List<CourseRoomDtos.TimetableSlotResponse> weeklySlots;
         public final List<AttendanceSessionDtos.StudentCourseSummary> courses;
         public final String errorMessage;
 
@@ -35,12 +36,14 @@ public class StudentHomeViewModel extends AndroidViewModel {
                 String greetingName,
                 List<AttendanceSessionDtos.ActiveStudentSessionResponse> liveSessions,
                 List<CourseRoomDtos.TimetableSlotResponse> todaySlots,
+                List<CourseRoomDtos.TimetableSlotResponse> weeklySlots,
                 List<AttendanceSessionDtos.StudentCourseSummary> courses,
                 String errorMessage
         ) {
             this.greetingName = greetingName;
             this.liveSessions = liveSessions;
             this.todaySlots = todaySlots;
+            this.weeklySlots = weeklySlots;
             this.courses = courses;
             this.errorMessage = errorMessage;
         }
@@ -70,6 +73,7 @@ public class StudentHomeViewModel extends AndroidViewModel {
 
         final List<AttendanceSessionDtos.ActiveStudentSessionResponse>[] liveBox = new List[]{Collections.emptyList()};
         final List<CourseRoomDtos.TimetableSlotResponse>[] timetableBox = new List[]{Collections.emptyList()};
+        final List<CourseRoomDtos.TimetableSlotResponse>[] weeklyBox = new List[]{Collections.emptyList()};
         final List<AttendanceSessionDtos.StudentCourseSummary>[] coursesBox = new List[]{Collections.emptyList()};
         final String[] errBox = {null};
 
@@ -77,7 +81,7 @@ public class StudentHomeViewModel extends AndroidViewModel {
         Runnable finishOne = () -> {
             if (remaining.decrementAndGet() == 0) {
                 refreshing.setValue(false);
-                uiState.setValue(new UiState(name, liveBox[0], timetableBox[0], coursesBox[0], errBox[0]));
+                uiState.setValue(new UiState(name, liveBox[0], timetableBox[0], weeklyBox[0], coursesBox[0], errBox[0]));
             }
         };
 
@@ -100,6 +104,7 @@ public class StudentHomeViewModel extends AndroidViewModel {
                     }
                 }
                 timetableBox[0] = filtered;
+                weeklyBox[0] = res.data;
             }
             finishOne.run();
         });

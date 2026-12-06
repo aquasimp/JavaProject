@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">हाज़िरी (Hazri)</string>
+    <string name="hazri_tagline">प्रॉक्सी-रोधी कक्षा उपस्थिति प्रणाली</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="retry">पुनः प्रयास करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="close">बंद करें</string>
+    <string name="demo_mode_badge">DEMO सुरक्षा मोड सक्रिय</string>
+    <string name="demo_mode_banner">यह DEMO सत्यापन मोड में चल रहा है (एमुलेटर के लिए उपयुक्त)। वास्तविक परीक्षाओं के लिए इसका उपयोग न करें।</string>
+
+    <!-- Auth & Activation -->
+    <string name="tab_login">साइन इन</string>
+    <string name="tab_activate">छात्र सक्रियण</string>
+    <string name="hint_identifier">कॉलेज ईमेल या रोल नंबर</string>
+    <string name="hint_password">पासवर्ड (न्यूनतम 10 अक्षर)</string>
+    <string name="hint_roll_no">रोल नंबर (उदा. 26CSE001)</string>
+    <string name="hint_activation_code">एक-बार सक्रियण कोड</string>
+    <string name="hint_new_password">नया पासवर्ड चुनें (10+ अक्षर)</string>
+    <string name="hint_server_url">बैकएंड बेस URL (डीबग)</string>
+    <string name="btn_login">साइन इन करें</string>
+    <string name="btn_activate">सक्रिय करें और साइन इन करें</string>
+    <string name="err_empty_fields">कृपया सभी आवश्यक फ़ील्ड भरें।</string>
+    <string name="err_password_short">पासवर्ड कम से कम 10 अक्षरों का होना चाहिए।</string>
+    <string name="err_invalid_roll">कृपया अपना मान्य रोल नंबर दर्ज करें।</string>
+    <string name="err_invalid_email">कृपया मान्य ईमेल पता दर्ज करें।</string>
+    <string name="err_invalid_otp">कक्षा में दिखाया गया 6-अंकों का कोड दर्ज करें।</string>
+
+    <!-- Device Binding -->
+    <string name="device_setup_title">अपना फ़ोन पंजीकृत करें</string>
+    <string name="device_setup_subtitle">हाज़िरी आपके खाते से एक हार्डवेयर-समर्थित कुंजी जोड़ता है ताकि कोई और आपकी उपस्थिति दर्ज न कर सके।</string>
+    <string name="check_screen_lock">स्क्रीन लॉक सुरक्षित</string>
+    <string name="check_biometric">फ़िंगरप्रिंट / फ़ेस लॉक सक्रिय</string>
+    <string name="check_keystore">एंड्रॉइड कीस्टोर तैयार</string>
+    <string name="btn_bind_device">इस डिवाइस को बाँधें</string>
+    <string name="btn_open_security_settings">सुरक्षा सेटिंग्स खोलें</string>
+    <string name="btn_continue_home">हाज़िरी पर आगे बढ़ें</string>
+    <string name="status_device_active">डिवाइस स्थिति: सक्रिय (ACTIVE)</string>
+    <string name="status_device_pending">डिवाइस स्थिति: अनुमोदन लंबित — कृपया शिक्षक से डिवाइस परिवर्तन स्वीकृत करने का अनुरोध करें।</string>
+    <string name="status_device_revoked">डिवाइस स्थिति: निरस्त (REVOKED)</string>
+    <string name="status_device_none">डिवाइस स्थिति: पंजीकृत नहीं</string>
+    <string name="fix_biometric_message">डिवाइस पंजीकृत करने के लिए एंड्रॉइड सेटिंग्स में स्क्रीन लॉक या बायोमेट्रिक सक्रिय करें।</string>
+
+    <!-- Student Flow -->
+    <string name="student_home_title">मेरी कक्षाएं</string>
+    <string name="live_now_header">सक्रिय उपस्थिति सत्र</string>
+    <string name="no_live_sessions">अभी कोई उपस्थिति सत्र खुला नहीं है। रीफ़्रेश करने के लिए नीचे खींचें।</string>
+    <string name="btn_mark_attendance">उपस्थिति दर्ज करें</string>
+    <string name="today_timetable_header">आज की समय-सारिणी</string>
+    <string name="weekly_timetable_header">साप्ताहिक समय-सारिणी</string>
+    <string name="btn_view_week">पूरा सप्ताह</string>
+    <string name="btn_view_today">केवल आज</string>
+    <string name="no_timetable_today">आज कोई निर्धारित कक्षा नहीं है।</string>
+    <string name="my_courses_header">उपस्थिति विवरण</string>
+    <string name="warning_below_75">75% आवश्यकता से कम</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_attendance">उपस्थिति</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+
+    <string name="mark_title">उपस्थिति दर्ज करें</string>
+    <string name="mark_otp_hint">कक्षा में दिखाया गया 6-अंकीय कोड दर्ज करें</string>
+    <string name="mark_step_permissions">लोकेशन और ब्लूटूथ सेंसर जांचें</string>
+    <string name="mark_step_location">कक्षा की GPS लोकेशन सत्यापित करें</string>
+    <string name="mark_step_room">कक्षा BLE / Wi-Fi प्रमाण जांचें</string>
+    <string name="mark_step_biometric">फ़िंगरप्रिंट / पिन से हस्ताक्षर की पुष्टि करें</string>
+    <string name="mark_btn_start">सत्यापित करें और सबमिट करें</string>
+    <string name="mark_btn_grant_perms">लोकेशन और ब्लूटूथ अनुमति दें</string>
+    <string name="mark_state_ready">सेंसर तैयार हैं। कोड दर्ज करें और सबमिट दबाएं।</string>
+    <string name="mark_state_collecting">कक्षा सिग्नल पढ़े जा रहे हैं (अधिकतम 5 सेकंड)…</string>
+    <string name="mark_state_biometric">हस्ताक्षर करने के लिए फ़िंगरप्रिंट या फ़ेस लॉक की पुष्टि करें…</string>
+    <string name="mark_state_submitting">सर्वर पर सत्यापन हो रहा है…</string>
+    <string name="biometric_prompt_title">कक्षा उपस्थिति की पुष्टि करें</string>
+    <string name="biometric_prompt_subtitle">उपस्थिति प्रमाण पर हस्ताक्षर करने हेतु डिवाइस कुंजी अनलॉक करें</string>
+    <string name="outcome_present">उपस्थिति दर्ज: PRESENT</string>
+    <string name="outcome_late">उपस्थिति दर्ज: LATE</string>
+    <string name="outcome_pending">शिक्षक समीक्षा के लिए भेजा गया</string>
+    <string name="outcome_rejected">उपस्थिति स्वीकार नहीं की गई</string>
+
+    <string name="bunk_calc_title">छूट और रिकवरी कैलकुलेटर</string>
+    <string name="bunk_held_label">कुल (T)</string>
+    <string name="bunk_attended_label">उपस्थित (A)</string>
+    <string name="bunk_target_label">लक्ष्य % (P)</string>
+    <string name="bunk_can_miss">सुरक्षित: आप अभी भी %1$d कक्षा(एं) छोड़ सकते हैं।</string>
+    <string name="bunk_must_attend">%2$d%% तक पहुंचने के लिए लगातार %1$d कक्षा(एं) में उपस्थित हों।</string>
+    <string name="bunk_not_recoverable">एक कक्षा छूटने के बाद 100%% लक्ष्य संभव नहीं है।</string>
+    <string name="pending_explain">लंबित समीक्षा का अर्थ है कि GPS/कमरा प्रमाण सीमा पर था; शिक्षक द्वारा स्वीकृति तक यह गिना नहीं जाएगा।</string>
+
+    <string name="profile_title">प्रोफ़ाइल और गोपनीयता</string>
+    <string name="privacy_title">गोपनीयता और डेटा सूचना</string>
+    <string name="privacy_body">हाज़िरी आपकी लोकेशन, Wi-Fi स्कैन और BLE बीकन केवल उपस्थिति दर्ज करते समय पढ़ता है (बैकग्राउंड में कभी नहीं)। Wi-Fi BSSID सर्वर पेपर से हैश किए जाते हैं, शिक्षकों को कच्चे निर्देशांक नहीं दिखते, और कच्चे GPS नमूने 30 दिनों के बाद स्वतः मिटा दिए जाते हैं।</string>
+    <string name="btn_rebind_device">डिवाइस बदलें / पुनः पंजीकृत करें</string>
+    <string name="btn_language_toggle">भाषा बदलें (EN / हिन्दी)</string>
+    <string name="privacy_consent_checkbox">मैं समझता/समझती हूँ कि हाज़िरी केवल उपस्थिति दर्ज करते समय लोकेशन, Wi-Fi और BLE सिग्नल एकत्र करता है।</string>
+    <string name="student_history_header">हालिया सत्र इतिहास</string>
+    <string name="no_history_yet">अभी तक कोई पिछला उपस्थिति रिकॉर्ड नहीं है।</string>
+    <string name="no_courses_enrolled">आप अभी किसी पाठ्यक्रम में नामांकित नहीं हैं।</string>
+    <string name="bunk_course_hint">पाठ्यक्रम चुनें</string>
+    <string name="bunk_calculate_btn">पुनर्गणना करें</string>
+    <string name="mark_outcome_section">परिणाम</string>
+    <string name="mark_open_location_settings">लोकेशन सेटिंग्स खोलें</string>
+    <string name="device_key_label">हार्डवेयर कुंजी आईडी</string>
+    <string name="device_trust_label">सत्यापन स्तर</string>
+    <string name="btn_logout">साइन आउट</string>
+
+    <!-- Teacher Flow -->
+    <string name="teacher_home_title">शिक्षक कंसोल</string>
+    <string name="btn_new_course">नया पाठ्यक्रम</string>
+    <string name="btn_device_approvals">डिवाइस अनुमोदन</string>
+    <string name="btn_room_calibration">कमरा कैलिब्रेट करें</string>
+    <string name="btn_start_session">सत्र शुरू करें</string>
+    <string name="btn_present_mode">कोड फुल-स्क्रीन दिखाएं</string>
+    <string name="btn_export_report">रिपोर्ट निर्यात करें</string>
+    <string name="security_meter_high">सुरक्षा स्तर: उच्च — रूम-स्तरीय प्रमाण + रोटेटिंग OTP सक्रिय</string>
+    <string name="security_meter_medium">सुरक्षा स्तर: मध्यम — GPS + रोटेटिंग OTP (रूम प्रमाण अनुपस्थित)</string>
+    <string name="security_meter_low">सुरक्षा स्तर: निम्न — कमज़ोर एंकर या स्टैटिक OTP; BLE या कैलिब्रेटेड कमरा चुनें</string>
+    <string name="teacher_courses_header">मेरे पाठ्यक्रम</string>
+    <string name="no_teacher_courses">अभी कोई पाठ्यक्रम नहीं है। ऊपर अपना पहला पाठ्यक्रम बनाएं।</string>
+    <string name="course_detail_title">पाठ्यक्रम और रोस्टर</string>
+    <string name="btn_add_student">छात्र जोड़ें</string>
+    <string name="btn_import_csv">CSV रोस्टर आयात करें</string>
+    <string name="btn_add_timetable">समय-सारिणी स्लॉट जोड़ें</string>
+    <string name="btn_analytics_reports">विश्लेषण और निर्यात</string>
+    <string name="btn_share_activation_codes">सक्रियण कोड साझा करें</string>
+    <string name="start_session_title">उपस्थिति सत्र प्रारंभ करें</string>
+    <string name="btn_capture_location_sensors">कक्षा GPS और Wi-Fi कैप्चर करें</string>
+    <string name="btn_open_session">सत्र खोलें</string>
+    <string name="live_monitor_title">लाइव सत्र मॉनिटर</string>
+    <string name="btn_close_session">बंद करें</string>
+    <string name="btn_extend_5m">+5 मिनट</string>
+    <string name="btn_cancel_session">रद्द करें</string>
+    <string name="btn_exit_present">रोस्टर पर लौटें</string>
+    <string name="btn_approve">स्वीकृत करें</string>
+    <string name="btn_reject">अस्वीकार करें</string>
+    <string name="btn_override">ओवरराइड</string>
+    <string name="export_csv">CSV</string>
+    <string name="export_xlsx">XLSX</string>
+    <string name="export_pdf">PDF</string>
+    <string name="btn_new_room">नया कमरा</string>
+    <string name="btn_calibrate_here">वर्तमान लोकेशन से कैलिब्रेट करें</string>
+    <string name="no_pending_devices">कोई लंबित डिवाइस-परिवर्तन अनुरोध नहीं है।</string>
+
+    <!-- ReasonCode Student-Safe Messages (§5.9, Appendix B) -->
+    <string name="rc_session_not_open">यह कक्षा अभी उपस्थिति नहीं ले रही है।</string>
+    <string name="rc_not_enrolled">आप इस पाठ्यक्रम में नामांकित नहीं हैं। अपने शिक्षक से संपर्क करें।</string>
+    <string name="rc_otp_invalid">यह कोड सही नहीं है। स्क्रीन पर दिख रहा वर्तमान कोड जांचें।</string>
+    <string name="rc_otp_locked">बहुत अधिक प्रयास हो गए हैं। कृपया शिक्षक से सहायता लें।</string>
+    <string name="rc_challenge_invalid">कुछ गड़बड़ हुई। कृपया फिर से शुरू करें।</string>
+    <string name="rc_challenge_expired">समय अधिक हो गया। कृपया पुनः प्रयास करें।</string>
+    <string name="rc_signature_invalid">हम आपके फ़ोन से इस अनुरोध को सत्यापित नहीं कर सके।</string>
+    <string name="rc_device_not_bound">यह फ़ोन आपके खाते के लिए पंजीकृत नहीं है।</string>
+    <string name="rc_attestation_failed">इस फ़ोन की सुरक्षा सत्यापित नहीं हो सकी।</string>
+    <string name="rc_biometric_required">कृपया फ़िंगरप्रिंट या फ़ेस लॉक से पुष्टि करें।</string>
+    <string name="rc_mock_location">कृपया किसी भी फ़ेक-लोकेशन ऐप को बंद करें और पुनः प्रयास करें।</string>
+    <string name="rc_location_insufficient">सटीक लोकेशन नहीं मिल सकी। हाई-एक्युरेसी लोकेशन ऑन करें।</string>
+    <string name="rc_location_outside">आप कक्षा के अंदर प्रतीत नहीं होते।</string>
+    <string name="rc_location_uncertain">कृपया कक्षा के थोड़ा और पास आएं और पुनः प्रयास करें।</string>
+    <string name="rc_room_proof">ब्लूटूथ और Wi-Fi ऑन करें, कक्षा के भीतर बैठें और पुनः प्रयास करें।</string>
+    <string name="rc_timing_suspicious">कृपया सेंसर स्कैन पूरा होने तक एक क्षण प्रतीक्षा करें।</string>
+    <string name="rc_risk_too_high">हम आपकी उपस्थिति की पुष्टि नहीं कर सके। कृपया शिक्षक से मिलें।</string>
+    <string name="rc_needs_review">पुष्टि के लिए आपके शिक्षक को भेजा गया है।</string>
+    <string name="rc_rate_limited">बहुत अधिक प्रयास। कृपया एक मिनट प्रतीक्षा करें।</string>
+    <string name="rc_already_marked">इस कक्षा के लिए आपकी उपस्थिति पहले ही दर्ज हो चुकी है।</string>
+    <string name="rc_teacher_not_at_room">आप इस कक्षा कक्ष के पास प्रतीत नहीं होते।</string>
+    <string name="rc_generic">अनुरोध पूरा नहीं हो सका। कृपया पुनः प्रयास करें।</string>
+</resources>
