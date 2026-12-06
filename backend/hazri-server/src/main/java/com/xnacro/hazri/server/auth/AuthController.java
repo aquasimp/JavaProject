@@ -4,6 +4,7 @@ import com.xnacro.hazri.server.common.IpResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -61,5 +62,43 @@ public class AuthController {
     @GetMapping("/me")
     public AuthDtos.UserProfileResponse me(Authentication authentication) {
         return authService.currentProfile(AuthenticatedUser.from(authentication));
+    }
+
+    @PostMapping("/auth/totp/setup")
+    @PreAuthorize("hasRole('TEACHER')")
+    public AuthDtos.TotpSetupResponse setupTotp(
+            Authentication authentication,
+            HttpServletRequest httpRequest
+    ) {
+        return authService.setupTeacherTotp(
+                AuthenticatedUser.from(authentication),
+                IpResolver.resolveClientIp(httpRequest)
+        );
+    }
+
+    @PostMapping("/auth/totp/enable")
+    @PreAuthorize("hasRole('TEACHER')")
+    public AuthDtos.TotpStatusResponse enableTotp(
+            @Valid @RequestBody AuthDtos.TotpVerifyRequest request,
+            Authentication authentication,
+            HttpServletRequest httpRequest
+    ) {
+        return authService.enableTeacherTotp(
+                request,
+                AuthenticatedUser.from(authentication),
+                IpResolver.resolveClientIp(httpRequest)
+        );
+    }
+
+    @PostMapping("/auth/totp/disable")
+    @PreAuthorize("hasRole('TEACHER')")
+    public AuthDtos.TotpStatusResponse disableTotp(
+            Authentication authentication,
+            HttpServletRequest httpRequest
+    ) {
+        return authService.disableTeacherTotp(
+                AuthenticatedUser.from(authentication),
+                IpResolver.resolveClientIp(httpRequest)
+        );
     }
 }

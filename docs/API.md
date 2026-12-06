@@ -91,3 +91,17 @@ All error responses conform to RFC 9457 `application/problem+json` with `code`, 
 | `PUT` | `/api/v1/admin/settings` | `ADMIN` | Update persisted policy overrides. |
 | `GET` | `/api/v1/admin/audit` | `ADMIN` | Inspect newest hash-chained security audit events. |
 | `GET` | `/api/v1/admin/audit/verify` | `ADMIN` | Recompute entire SHA-256 `audit_log` hash chain and report integrity pass/break index. |
+
+---
+
+## Feature-Flagged Optional Endpoints (`hazri.features.*`, all `false` by default)
+
+When disabled (default), these endpoints return `404` / deny anonymous access cleanly.
+
+| Method | Path | Flag (`hazri.features.*`) | Roles | Purpose |
+|---|---|---|---|---|
+| `GET`/`POST`/`DELETE` | `/api/v1/courses/{id}/co-teachers` (`/{teacherId}`) | `co-teacher-management-enabled` | `TEACHER` owner / `ADMIN` | List, add, or remove course co-teachers. |
+| `GET` | `/api/v1/sessions/{id}/qr-payload` | `qr-otp-enabled` | `TEACHER`, `ADMIN` | Returns `hazri://attend?s=<id>&c=<otp>` payload (`no-store`). |
+| `POST` | `/api/v1/sessions/{id}/projector-token` | `projector-mode-enabled` | `TEACHER`, `ADMIN` | Issues short-lived signed token (`<= 15m`) for `/present/{id}`. |
+| `GET` | `/present/{id}?token=...` & `/present/{id}/otp` | `projector-mode-enabled` | Signed token | Classroom display HTML + live rotating OTP JSON (`no-store`). |
+| `POST` | `/api/v1/auth/totp/{setup,enable,disable}` | `teacher-totp-enabled` | `TEACHER` | RFC 6238 HMAC-SHA1 TOTP 2FA setup/enable/disable (`totpCode` checked at `/auth/login`). |

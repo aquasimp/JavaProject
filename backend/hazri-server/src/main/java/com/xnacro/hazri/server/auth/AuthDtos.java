@@ -2,6 +2,7 @@ package com.xnacro.hazri.server.auth;
 
 import com.xnacro.hazri.server.user.UserRole;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
@@ -25,7 +26,27 @@ public final class AuthDtos {
     public record LoginRequest(
             @NotBlank @Size(max = 180) String identifier,
             @NotBlank @Size(max = 128) String password,
-            @Size(max = 128) String deviceKeyId
+            @Size(max = 128) String deviceKeyId,
+            @Size(max = 16) String totpCode
+    ) {
+        public LoginRequest(String identifier, String password, String deviceKeyId) {
+            this(identifier, password, deviceKeyId, null);
+        }
+    }
+
+    public record TotpSetupResponse(
+            String base32Secret,
+            String otpauthUri
+    ) {
+    }
+
+    public record TotpVerifyRequest(
+            @NotBlank @Pattern(regexp = "\\d{6}", message = "TOTP code must be 6 digits") String code
+    ) {
+    }
+
+    public record TotpStatusResponse(
+            boolean enabled
     ) {
     }
 

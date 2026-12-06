@@ -2,6 +2,7 @@ package com.xnacro.hazri.server.attendance;
 
 import com.xnacro.hazri.server.auth.AuthenticatedUser;
 import com.xnacro.hazri.server.common.IpResolver;
+import com.xnacro.hazri.server.session.ProjectorService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.CacheControl;
@@ -28,9 +29,11 @@ import java.util.UUID;
 public class LiveSessionController {
 
     private final AttendanceOperations attendanceService;
+    private final ProjectorService projectorService;
 
-    public LiveSessionController(AttendanceOperations attendanceService) {
+    public LiveSessionController(AttendanceOperations attendanceService, ProjectorService projectorService) {
         this.attendanceService = attendanceService;
+        this.projectorService = projectorService;
     }
 
     @GetMapping("/live-secrets")
@@ -97,6 +100,31 @@ public class LiveSessionController {
                 id,
                 studentId,
                 request,
+                AuthenticatedUser.from(authentication),
+                IpResolver.resolveClientIp(httpRequest)
+        );
+    }
+
+    @GetMapping("/qr-payload")
+    @PreAuthorize("hasAnyRole('TEACHER','ADMIN')")
+    public ResponseEntity<AttendanceDtos.QrPayloadResponse> qrPayload(
+            @PathVariable UUID id,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(projectorService.getQrPayload(id, AuthenticatedUser.from(authentication)));
+    }
+
+    @PostMapping("/projector-token")
+    @PreAuthorize("hasAnyRole('TEACHER','ADMIN')")
+    public AttendanceDtos.ProjectorTokenResponse projectorToken(
+            @PathVariable UUID id,
+            Authentication authentication,
+            HttpServletRequest httpRequest
+    ) {
+        return projectorService.issueProjectorToken(
+                id,
                 AuthenticatedUser.from(authentication),
                 IpResolver.resolveClientIp(httpRequest)
         );

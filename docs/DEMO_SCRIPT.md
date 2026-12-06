@@ -33,11 +33,11 @@ Install `android\app\build\outputs\apk\debug\app-debug.apk` onto a physical devi
 | Role | Identifier | Secret / Password | Activation Code | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Admin** | `admin@hazri.edu.in` | `Admin@Hazri2026!` | — | System admin & device governance |
-| **Teacher (Owner)** | `anita.sharma@hazri.edu.in` | `Teacher@Hazri2026!` | — | Owns `CS102` (Algorithms & Data Structures) |
+| **Teacher (Owner)** | `anita.sharma@hazri.edu.in` | `Teacher@Hazri2026!` | — | Owns `CS102` (OOPS with Java) |
 | **Teacher (Co-Teacher)** | `rajesh.verma@hazri.edu.in` | `Teacher@Hazri2026!` | — | Co-teacher on `CS102` |
-| **Student 1 (Seeded History)** | `26CSE001` (`prince.kumar@hazri.edu.in`) | *(Activate or set on first login)* | `HAZR0001` | 2/3 past sessions attended (`66.7%` — below 75% warning!) |
+| **Student 1 (Seeded History)** | `26CSE001` (`26cse001@student.hazri.edu.in`) | *(Activate on tab)* | `HAZR0001` | 2/3 past sessions attended (`66.7%` — below 75% warning!) |
 | **Students 2..29** | `26CSE002` .. `26CSE029` | *(Activate on tab)* | `HAZR0002` .. `HAZR0029` | Full 29-student `CS102` roster |
-| **Pre-calibrated Room** | `LH-204` | Center: `24.9200, 86.2200` | Radius: `50 m` | Seeded with 4 Wi-Fi baseline AP hashes |
+| **Pre-seeded Room** | `LH-204` | Center: `24.9200, 86.2200` | Radius: `50 m` | Seeded uncalibrated (`calibratedAt = null`) for live calibration demo |
 
 ---
 

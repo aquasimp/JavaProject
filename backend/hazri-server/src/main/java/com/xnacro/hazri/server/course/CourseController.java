@@ -5,8 +5,10 @@ import com.xnacro.hazri.server.common.IpResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -130,5 +132,47 @@ public class CourseController {
             Authentication authentication
     ) {
         return courseService.getRoster(id, AuthenticatedUser.from(authentication));
+    }
+
+    @GetMapping("/{id}/co-teachers")
+    @PreAuthorize("hasAnyRole('TEACHER','ADMIN')")
+    public List<CourseDtos.CoTeacherResponse> listCoTeachers(
+            @PathVariable UUID id,
+            Authentication authentication
+    ) {
+        return courseService.listCoTeachers(id, AuthenticatedUser.from(authentication));
+    }
+
+    @PostMapping("/{id}/co-teachers")
+    @PreAuthorize("hasAnyRole('TEACHER','ADMIN')")
+    public CourseDtos.CoTeacherResponse addCoTeacher(
+            @PathVariable UUID id,
+            @Valid @RequestBody CourseDtos.AddCoTeacherRequest request,
+            Authentication authentication,
+            HttpServletRequest httpRequest
+    ) {
+        return courseService.addCoTeacher(
+                id,
+                request,
+                AuthenticatedUser.from(authentication),
+                IpResolver.resolveClientIp(httpRequest)
+        );
+    }
+
+    @DeleteMapping("/{id}/co-teachers/{teacherId}")
+    @PreAuthorize("hasAnyRole('TEACHER','ADMIN')")
+    public ResponseEntity<Void> removeCoTeacher(
+            @PathVariable UUID id,
+            @PathVariable UUID teacherId,
+            Authentication authentication,
+            HttpServletRequest httpRequest
+    ) {
+        courseService.removeCoTeacher(
+                id,
+                teacherId,
+                AuthenticatedUser.from(authentication),
+                IpResolver.resolveClientIp(httpRequest)
+        );
+        return ResponseEntity.noContent().build();
     }
 }

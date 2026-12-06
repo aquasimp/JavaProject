@@ -1,12 +1,17 @@
 package com.xnacro.hazri.server.course;
 
 import com.xnacro.hazri.core.exception.AuthorizationException;
+import com.xnacro.hazri.core.exception.ConflictException;
 import com.xnacro.hazri.core.exception.ValidationException;
 import com.xnacro.hazri.server.audit.AuditService;
 import com.xnacro.hazri.server.auth.AuthenticatedUser;
 import com.xnacro.hazri.server.common.CryptoService;
 import com.xnacro.hazri.server.common.NotFoundException;
+import com.xnacro.hazri.server.config.HazriProperties;
+import com.xnacro.hazri.server.notification.NotificationGateway;
 import com.xnacro.hazri.server.user.Student;
+import com.xnacro.hazri.server.user.Teacher;
+import com.xnacro.hazri.server.user.User;
 import com.xnacro.hazri.server.user.UserRepository;
 import com.xnacro.hazri.server.user.UserRole;
 import com.xnacro.hazri.server.user.UserStatus;
@@ -39,6 +44,8 @@ public class CourseService {
     private final PasswordEncoder passwordEncoder;
     private final CryptoService cryptoService;
     private final AuditService auditService;
+    private final NotificationGateway notificationGateway;
+    private final HazriProperties properties;
     private final Clock clock;
 
     public CourseService(
@@ -50,6 +57,8 @@ public class CourseService {
             PasswordEncoder passwordEncoder,
             CryptoService cryptoService,
             AuditService auditService,
+            NotificationGateway notificationGateway,
+            HazriProperties properties,
             Clock clock
     ) {
         this.courseRepository = courseRepository;
@@ -60,6 +69,8 @@ public class CourseService {
         this.passwordEncoder = passwordEncoder;
         this.cryptoService = cryptoService;
         this.auditService = auditService;
+        this.notificationGateway = notificationGateway;
+        this.properties = properties;
         this.clock = clock;
     }
 
@@ -256,6 +267,10 @@ public class CourseService {
             entry.refreshCode(codeHash, expiresAt);
         }
         rosterEntryRepository.save(entry);
+        if (!alreadyActive) {
+            courseRepository.findById(courseId).ifPresent(course ->
+                    notificationGateway.notifyActivationIssued(email, course.getCode(), expiresAt));
+        }
 
         return new CourseDtos.AddStudentResponse(
                 student.getId(),
@@ -283,5 +298,91 @@ public class CourseService {
                 c.getId(), c.getCode(), c.getName(), c.getTerm(), c.getBatchLabel(),
                 c.getOwnerTeacherId(), c.getCreatedAt()
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<CourseDtos.CoTeacherResponse> listCoTeachers(UUID courseId, AuthenticatedUser principal) {
+        requireCoTeacherFeatureEnabled();
+        Course course = requireTeacherOwnsCourse(courseId, principal);
+        List<CourseDtos.CoTeacherResponse> out = new ArrayList<>();
+        userRepository.findById(course.getOwnerTeacherId()).ifPresent(owner -> {
+            if (owner instanceof Teacher t) {
+                out.add(new CourseDtos.CoTeacherResponse(
+                        t.getId(), t.getFullName(), t.getEmail(), t.getEmployeeId(), true));
+            }
+        });
+        for (CourseTeacher link : courseTeacherRepository.findByIdCourseId(courseId)) {
+            userRepository.findById(link.getId().getTeacherId()).ifPresent(u -> {
+                if (u instanceof Teacher t) {
+                    out.add(new CourseDtos.CoTeacherResponse(
+                            t.getId(), t.getFullName(), t.getEmail(), t.getEmployeeId(), false));
+                }
+            });
+        }
+        return List.copyOf(out);
+    }
+
+    @Transactional
+    public CourseDtos.CoTeacherResponse addCoTeacher(
+            UUID courseId,
+            CourseDtos.AddCoTeacherRequest request,
+            AuthenticatedUser principal,
+            String clientIp
+    ) {
+        requireCoTeacherFeatureEnabled();
+        Course course = requirePrimaryOwnerOrAdmin(courseId, principal);
+        User target = userRepository.findByEmailIgnoreCase(request.email().trim())
+                .orElseThrow(() -> new NotFoundException("Teacher account not found"));
+        if (!(target instanceof Teacher teacher) || target.getStatus() != UserStatus.ACTIVE) {
+            throw new ValidationException("Target user must be an active teacher");
+        }
+        if (course.getOwnerTeacherId().equals(teacher.getId())) {
+            throw new ConflictException("Teacher is already the primary owner of this course");
+        }
+        if (courseTeacherRepository.existsByIdCourseIdAndIdTeacherId(courseId, teacher.getId())) {
+            throw new ConflictException("Teacher is already a co-teacher on this course");
+        }
+        courseTeacherRepository.save(new CourseTeacher(courseId, teacher.getId()));
+        auditService.record(principal.userId(), "CO_TEACHER_ADDED", "Course", courseId.toString(),
+                Map.of("coTeacherId", teacher.getId().toString()), clientIp);
+        return new CourseDtos.CoTeacherResponse(
+                teacher.getId(), teacher.getFullName(), teacher.getEmail(), teacher.getEmployeeId(), false);
+    }
+
+    @Transactional
+    public void removeCoTeacher(
+            UUID courseId,
+            UUID teacherId,
+            AuthenticatedUser principal,
+            String clientIp
+    ) {
+        requireCoTeacherFeatureEnabled();
+        Course course = requirePrimaryOwnerOrAdmin(courseId, principal);
+        if (course.getOwnerTeacherId().equals(teacherId)) {
+            throw new ValidationException("Cannot remove primary course owner");
+        }
+        CourseTeacher.Id linkId = new CourseTeacher.Id(courseId, teacherId);
+        if (!courseTeacherRepository.existsById(linkId)) {
+            throw new NotFoundException("Co-teacher link not found");
+        }
+        courseTeacherRepository.deleteById(linkId);
+        auditService.record(principal.userId(), "CO_TEACHER_REMOVED", "Course", courseId.toString(),
+                Map.of("coTeacherId", teacherId.toString()), clientIp);
+    }
+
+    private Course requirePrimaryOwnerOrAdmin(UUID courseId, AuthenticatedUser principal) {
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new NotFoundException("Course not found"));
+        if (principal.role() != UserRole.ADMIN
+                && !(principal.role() == UserRole.TEACHER && course.getOwnerTeacherId().equals(principal.userId()))) {
+            throw new AuthorizationException("Only the primary course owner or admin can manage co-teachers");
+        }
+        return course;
+    }
+
+    private void requireCoTeacherFeatureEnabled() {
+        if (!properties.features().coTeacherManagementEnabled()) {
+            throw new NotFoundException("Co-teacher management feature is disabled");
+        }
     }
 }

@@ -104,4 +104,4 @@ cd android
 | Android Teacher flow (start, security meter, present, monitor, review) | `[MUST]` | Done (Phase 7) | BLE advertiser + ETag 3s polling + CSV/XLSX/PDF FileProvider export |
 | XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Done (Phase 7–8) | Apache POI 6.0.0 + OpenPDF 3.0.7 + Today/Weekly Timetable & Room Calibration UI |
 | Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | Done (Phase 8) | Full Hindi `values-hi`, night theme, pull-to-refresh, all 11 docs + OpenAPI |
-| Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Planned (Phase 9) | Feature-flagged (`hazri.features.*`), off by default |
+| Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Done (Phase 9) | Feature-flagged (`hazri.features.*` all `false` by default): Co-teachers, `NotificationGateway`, QR OTP payload, `/present/{id}` display token, Teacher TOTP 2FA |

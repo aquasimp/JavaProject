@@ -74,4 +74,18 @@ public final class CourseDtos {
             Instant activationExpiresAt
     ) {
     }
+
+    public record AddCoTeacherRequest(
+            @NotBlank @Email @Size(max = 180) String email
+    ) {
+    }
+
+    public record CoTeacherResponse(
+            UUID teacherId,
+            String fullName,
+            String email,
+            String employeeId,
+            boolean owner
+    ) {
+    }
 }

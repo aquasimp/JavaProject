@@ -96,6 +96,10 @@ public class SecurityConfig {
                     if (nonProdToolsAllowed && h2Enabled) {
                         auth.requestMatchers("/h2-console/**").permitAll();
                     }
+                    if (properties != null && properties.features() != null
+                            && properties.features().projectorModeEnabled()) {
+                        auth.requestMatchers(HttpMethod.GET, "/present/*", "/present/*/otp").permitAll();
+                    }
 
                     auth.requestMatchers("/api/v1/admin/**").hasRole("ADMIN");
                     auth.requestMatchers("/api/v1/**").authenticated();

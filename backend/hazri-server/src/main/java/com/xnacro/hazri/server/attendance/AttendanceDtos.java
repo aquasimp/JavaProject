@@ -196,4 +196,18 @@ public final class AttendanceDtos {
             LiveMonitorResponse response
     ) {
     }
+
+    public record QrPayloadResponse(
+            String qrContent,
+            String currentOtp,
+            Instant validUntil
+    ) {
+    }
+
+    public record ProjectorTokenResponse(
+            String url,
+            String token,
+            Instant expiresAt
+    ) {
+    }
 }

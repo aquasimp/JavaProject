@@ -143,6 +143,17 @@ public class AuthService {
             throw new AuthorizationException("Invalid credentials");
         }
 
+        if (properties.features().teacherTotpEnabled()
+                && user instanceof Teacher teacher
+                && teacher.isTotpEnabled()) {
+            byte[] secret = cryptoService.decryptAesGcm(teacher.getTotpSecretEnc());
+            if (!TotpHelper.verify(secret, request.totpCode(), now)) {
+                auditService.record(user.getId(), "LOGIN_FAILED_TOTP", "User", user.getId().toString(),
+                        Map.of(), clientIp);
+                throw new AuthorizationException("Two-factor TOTP code required or invalid");
+            }
+        }
+
         user.resetFailedLogins();
         userRepository.save(user);
         auditService.record(user.getId(), "LOGIN_SUCCESS", "User", user.getId().toString(),
@@ -216,6 +227,70 @@ public class AuthService {
         User user = userRepository.findById(principal.userId())
                 .orElseThrow(() -> new NotFoundException("User not found"));
         return toProfile(user, principal.deviceKeyId());
+    }
+
+    @Transactional
+    public AuthDtos.TotpSetupResponse setupTeacherTotp(AuthenticatedUser principal, String clientIp) {
+        requireTotpFeatureEnabled();
+        Teacher teacher = requireTeacher(principal);
+        byte[] secretBytes = cryptoService.randomBytes(20);
+        String base32 = TotpHelper.encodeBase32(secretBytes);
+        teacher.configureTotpPending(cryptoService.encryptAesGcm(secretBytes));
+        userRepository.save(teacher);
+        auditService.record(teacher.getId(), "TOTP_SETUP_INITIATED", "User", teacher.getId().toString(),
+                Map.of(), clientIp);
+        return new AuthDtos.TotpSetupResponse(base32, TotpHelper.buildOtpAuthUri(teacher.getEmail(), base32));
+    }
+
+    @Transactional
+    public AuthDtos.TotpStatusResponse enableTeacherTotp(
+            AuthDtos.TotpVerifyRequest request,
+            AuthenticatedUser principal,
+            String clientIp
+    ) {
+        requireTotpFeatureEnabled();
+        Teacher teacher = requireTeacher(principal);
+        if (teacher.getTotpSecretEnc() == null) {
+            throw new ValidationException("Run TOTP setup before enabling 2FA");
+        }
+        byte[] secretBytes = cryptoService.decryptAesGcm(teacher.getTotpSecretEnc());
+        if (!TotpHelper.verify(secretBytes, request.code(), clock.instant())) {
+            throw new ValidationException("Invalid TOTP verification code");
+        }
+        teacher.enableTotp();
+        userRepository.save(teacher);
+        auditService.record(teacher.getId(), "TOTP_ENABLED", "User", teacher.getId().toString(),
+                Map.of(), clientIp);
+        return new AuthDtos.TotpStatusResponse(true);
+    }
+
+    @Transactional
+    public AuthDtos.TotpStatusResponse disableTeacherTotp(
+            AuthenticatedUser principal,
+            String clientIp
+    ) {
+        requireTotpFeatureEnabled();
+        Teacher teacher = requireTeacher(principal);
+        teacher.disableTotp();
+        userRepository.save(teacher);
+        auditService.record(teacher.getId(), "TOTP_DISABLED", "User", teacher.getId().toString(),
+                Map.of(), clientIp);
+        return new AuthDtos.TotpStatusResponse(false);
+    }
+
+    private void requireTotpFeatureEnabled() {
+        if (!properties.features().teacherTotpEnabled()) {
+            throw new NotFoundException("Teacher TOTP 2FA feature is disabled");
+        }
+    }
+
+    private Teacher requireTeacher(AuthenticatedUser principal) {
+        User user = userRepository.findById(principal.userId())
+                .orElseThrow(() -> new NotFoundException("User not found"));
+        if (!(user instanceof Teacher teacher)) {
+            throw new AuthorizationException("TOTP 2FA setup is restricted to teacher accounts");
+        }
+        return teacher;
     }
 
     /**

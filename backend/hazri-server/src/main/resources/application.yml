@@ -94,4 +94,5 @@ hazri:
     projector-mode-enabled: false
     teacher-totp-enabled: false
     notifications-enabled: false
+    co-teacher-management-enabled: false
   zone: Asia/Kolkata

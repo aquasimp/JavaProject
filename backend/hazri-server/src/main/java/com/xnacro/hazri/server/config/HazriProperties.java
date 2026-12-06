@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
 import org.springframework.validation.annotation.Validated;
 
 import java.time.Duration;
@@ -137,7 +138,20 @@ public record HazriProperties(
             boolean qrOtpEnabled,
             boolean projectorModeEnabled,
             boolean teacherTotpEnabled,
-            boolean notificationsEnabled
+            boolean notificationsEnabled,
+            boolean coTeacherManagementEnabled
     ) {
+        @ConstructorBinding
+        public Features {
+        }
+
+        public Features(
+                boolean qrOtpEnabled,
+                boolean projectorModeEnabled,
+                boolean teacherTotpEnabled,
+                boolean notificationsEnabled
+        ) {
+            this(qrOtpEnabled, projectorModeEnabled, teacherTotpEnabled, notificationsEnabled, false);
+        }
     }
 }

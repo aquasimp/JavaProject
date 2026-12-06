@@ -18,6 +18,12 @@ public class Teacher extends User {
     @Column(name = "employee_id", length = 40)
     private String employeeId;
 
+    @Column(name = "totp_secret_enc", length = 255)
+    private String totpSecretEnc;
+
+    @Column(name = "totp_enabled", nullable = false)
+    private boolean totpEnabled;
+
     protected Teacher() {
     }
 
@@ -32,6 +38,7 @@ public class Teacher extends User {
     ) {
         super(id, fullName, email, passwordHash, status, createdAt);
         this.employeeId = Objects.requireNonNull(employeeId, "employeeId is required");
+        this.totpEnabled = false;
     }
 
     @Override
@@ -41,5 +48,30 @@ public class Teacher extends User {
 
     public String getEmployeeId() {
         return employeeId;
+    }
+
+    public String getTotpSecretEnc() {
+        return totpSecretEnc;
+    }
+
+    public boolean isTotpEnabled() {
+        return totpEnabled;
+    }
+
+    public void configureTotpPending(String encryptedSecret) {
+        this.totpSecretEnc = Objects.requireNonNull(encryptedSecret, "encryptedSecret is required");
+        this.totpEnabled = false;
+    }
+
+    public void enableTotp() {
+        if (this.totpSecretEnc == null || this.totpSecretEnc.isBlank()) {
+            throw new IllegalStateException("Cannot enable TOTP before setup");
+        }
+        this.totpEnabled = true;
+    }
+
+    public void disableTotp() {
+        this.totpEnabled = false;
+        this.totpSecretEnc = null;
     }
 }
