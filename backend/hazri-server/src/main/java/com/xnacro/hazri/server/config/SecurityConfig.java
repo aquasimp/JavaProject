@@ -88,7 +88,13 @@ public class SecurityConfig {
                             "/api/v1/auth/login",
                             "/api/v1/auth/refresh"
                     ).permitAll();
-                    auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
+                    auth.requestMatchers(HttpMethod.GET,
+                            "/",
+                            "/index.html",
+                            "/favicon.ico",
+                            "/api/v1/public/meta",
+                            "/actuator/health"
+                    ).permitAll();
 
                     if (nonProdToolsAllowed && swaggerEnabled) {
                         auth.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();

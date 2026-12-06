@@ -47,3 +47,8 @@ desktop.ini
 *.swp
 *.swo
 .vscode/
+.vercel/
+*.vercel.json.local
+
+.vercel
+.env*.local

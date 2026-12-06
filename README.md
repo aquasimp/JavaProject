@@ -24,6 +24,17 @@ No attendance system is "unhackable". **Hazri** raises the cost of proxy attenda
 
 ---
 
+## Live Deployment (Vercel + Neon Postgres + Vercel Blob)
+
+- **Web Portal & API Base URL:** https://hazri-attendance-eight.vercel.app (API: `https://hazri-attendance-eight.vercel.app/api/v1/`)
+- **Android APK Download (Vercel Blob CDN):** https://7lb26ilimf9nuh7c.public.blob.vercel-storage.com/hazri-demo-0.1.0.apk (`9,571,991` bytes, pre-configured for the live Vercel API)
+- **Swagger UI (`demo` profile):** https://hazri-attendance-eight.vercel.app/swagger-ui/index.html
+- **Deployment Metadata:** https://hazri-attendance-eight.vercel.app/api/v1/public/meta
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#8-deploying-to-vercel-container-runtime--neon-postgres--vercel-blob-apk) for environment variables and rebuild instructions.
+
+---
+
 ## 5-Minute Quick Start
 
 ### 1. Run Backend Build, Unit Tests & JaCoCo Gate
@@ -105,3 +116,4 @@ cd android
 | XLSX + PDF exports, timetable, room calibration | `[SHOULD]` | Done (Phase 7–8) | Apache POI 6.0.0 + OpenPDF 3.0.7 + Today/Weekly Timetable & Room Calibration UI |
 | Hindi (`values-hi`), dark mode, accessibility, full docs (`VIVA_QA`, etc.) | `[SHOULD]` | Done (Phase 8) | Full Hindi `values-hi`, night theme, pull-to-refresh, all 11 docs + OpenAPI |
 | Optional extras (TOTP 2FA, QR OTP, projector mode, notifications) | `[COULD]` | Done (Phase 9) | Feature-flagged (`hazri.features.*` all `false` by default): Co-teachers, `NotificationGateway`, QR OTP payload, `/present/{id}` display token, Teacher TOTP 2FA |
+| Cloud deployment (Vercel Container + Neon + Blob APK) | `Deploy` | Done (Live) | Spring Boot container on `hazri-attendance-eight.vercel.app`, Neon Postgres, public APK hosted via Vercel Blob |

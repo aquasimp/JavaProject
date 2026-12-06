@@ -1,0 +1,2 @@
+org.springframework.boot.EnvironmentPostProcessor=\
+com.xnacro.hazri.server.config.DatabaseUrlEnvironmentPostProcessor

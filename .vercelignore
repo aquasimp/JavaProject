@@ -1,0 +1,20 @@
+# Exclude Android, local build caches, VCS, and docs from Vercel container build context
+.git
+.github
+.vercel
+.env
+.env.*
+android
+docs
+scripts
+logs
+*.apk
+*.aab
+*.db
+*.mv.db
+*.trace.db
+*.log
+backend/target
+backend/hazri-core/target
+backend/hazri-server/target
+backend/.mvn/timing.properties

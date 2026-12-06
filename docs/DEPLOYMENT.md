@@ -108,3 +108,36 @@ Configure `HAZRI_RELEASE_API_BASE_URL=https://hazri.yourcollege.edu/api/v1/` (vi
 android\gradlew.bat -p android assembleRelease --no-daemon
 ```
 Note that `BuildConfig.DEMO_MODE` stays `false` in release builds, disabling the debug backend URL override field on `WelcomeAuthFragment`.
+
+---
+
+## 8. Deploying to Vercel (Container Runtime + Neon Postgres + Vercel Blob APK)
+
+Hazri deploys to Vercel using Vercel's Container Runtime (`Dockerfile.vercel` + `vercel.json` `"framework": "container"`), serverless PostgreSQL via Neon (`hazri-db`), and Vercel Blob (`hazri-apk`) for direct mobile APK downloads above the 4.5 MB Vercel Function response cap:
+
+- **Live Web Portal & API:** `https://hazri-attendance-eight.vercel.app`
+- **Public Metadata Endpoint:** `https://hazri-attendance-eight.vercel.app/api/v1/public/meta`
+- **Health Check:** `https://hazri-attendance-eight.vercel.app/actuator/health`
+- **Swagger UI (`demo` profile):** `https://hazri-attendance-eight.vercel.app/swagger-ui/index.html`
+- **Android APK (Vercel Blob CDN):** `https://7lb26ilimf9nuh7c.public.blob.vercel-storage.com/hazri-demo-0.1.0.apk`
+
+### Required Vercel Configuration & Environment Variables
+
+- `PORT=8080` (non-root container `USER hazri` listens on `$PORT`)
+- `SPRING_PROFILES_ACTIVE=demo,vercel` (or `prod,vercel` when strict Play Integrity roots + release cert fingerprints are configured)
+- `DATABASE_URL` & `DATABASE_URL_UNPOOLED` (automatically injected by Vercel Neon integration and translated to `jdbc:postgresql://...` for Hibernate and Flyway by `DatabaseUrlEnvironmentPostProcessor`)
+- `HAZRI_JWT_SECRET`, `HAZRI_CRYPTO_MASTER_KEY`, `HAZRI_HASH_PEPPER` (sensitive random production secrets)
+- `HAZRI_APK_DOWNLOAD_URL`, `HAZRI_APK_SHA256`, `HAZRI_APK_VERSION`, `HAZRI_APK_SIZE_BYTES` (public portal metadata for `/` and `/api/v1/public/meta`)
+
+### Rebuilding & Updating the Live Deployment
+
+```powershell
+# 1. Build APK pointing to live backend and upload to public Vercel Blob store
+Set-Location android
+.\gradlew.bat testDebugUnitTest assembleDebug "-PHAZRI_DEBUG_API_BASE_URL=https://hazri-attendance-eight.vercel.app/api/v1/" --no-daemon
+Set-Location ..
+vercel blob put android\app\build\outputs\apk\debug\app-debug.apk --access public --pathname hazri-demo-0.1.0.apk --content-type application/vnd.android.package-archive --allow-overwrite true --non-interactive
+
+# 2. Deploy updated Spring Boot container
+vercel deploy --prod --yes --non-interactive
+```

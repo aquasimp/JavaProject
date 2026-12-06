@@ -1,0 +1,29 @@
+# Vercel Container Runtime + Neon Serverless Postgres overlay profile.
+# Intended to pair with SPRING_PROFILES_ACTIVE=demo,vercel (for public demo showcase)
+# or SPRING_PROFILES_ACTIVE=prod,vercel (when strict Play Integrity + prod secrets are configured).
+spring:
+  h2:
+    console:
+      enabled: false
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      idle-timeout: 60000
+      max-lifetime: 300000
+      connection-timeout: 15000
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${PORT:8080}
+
+hazri:
+  public:
+    apk-download-url: ${HAZRI_APK_DOWNLOAD_URL:}
+    apk-sha256: ${HAZRI_APK_SHA256:}
+    apk-version: ${HAZRI_APK_VERSION:0.1.0-demo}
+    apk-size-bytes: ${HAZRI_APK_SIZE_BYTES:0}
