@@ -2,7 +2,7 @@
 
 Hazri is a classroom attendance verification platform made of a pure-Java rules engine (`hazri-core`), a Spring Boot REST API (`hazri-server`), and a native Java Android app (`android/`). A teacher opens a class session and displays a rotating OTP; a student submits signed attendance evidence (GPS fixes, Wi-Fi scan, optional BLE beacon, and biometric unlock), and the server records an attendance decision or routes ambiguous indoor readings to manual teacher review.
 
-It exists to make proxy attendance materially harder than sharing a 6-digit code over chat while keeping decision logic transparent, auditable, and isolated from framework code.
+The goal is to make proxy attendance harder than forwarding a 6-digit code over chat while keeping decision logic transparent, auditable, and isolated from framework code.
 
 ## Modules and stack
 
@@ -12,7 +12,7 @@ It exists to make proxy attendance materially harder than sharing a 6-digit code
 | [`backend/hazri-server/`](backend/hazri-server/) | REST API, Flyway migrations, audit hash chain, attestation verifier, CSV/XLSX/PDF exports, Swagger UI | Spring Boot 4.2.0, Spring Security 7, BouncyCastle 1.87, Apache POI 6.0.0, OpenPDF 3.0.7, springdoc-openapi 3.2.1 |
 | [`android/`](android/) | Student and teacher UI, Keystore EC P-256 signing via `BiometricPrompt`, foreground location/Wi-Fi/BLE capture | Java 17 target, Android Gradle Plugin, OkHttp |
 
-CI runs backend verification, `SimulationMain`, and Android unit tests + debug APK build via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) defines jobs for backend verification, `SimulationMain`, and Android unit tests + debug APK build. Both CI jobs currently fail: `Backend Build & Verify` trips `StartupGuardTest` because Google attestation `.pem` roots are intentionally absent (see below), and `Android Unit Tests & Debug APK` fails inside `android-actions/setup-android@v3` (`Warning: Failed to find package 'tools'`).
 
 ## Run locally
 
@@ -58,7 +58,7 @@ Debug builds default to `http://10.0.2.2:8080/api/v1/` (emulator host loopback),
 - **Physical and indoor limits:** Concrete classrooms cause GPS multipath (mapped to `PENDING_REVIEW` rather than auto-reject), and remote cryptography cannot prevent a classmate inside the room from physically holding a second unlocked phone.
 - **Notification stubs:** Outbound notification gateways are feature-flagged off by default.
 - **Release API URL:** [`android/gradle.properties`](android/gradle.properties) points `HAZRI_RELEASE_API_BASE_URL` at a Vercel deployment URL (`https://hazri-attendance-eight.vercel.app/api/v1/`); override it when deploying your own backend.
-- **License:** No root `LICENSE` file is included yet.
+- **Licensing:** A license has not been selected for this repository yet.
 
 ## Docs
 
