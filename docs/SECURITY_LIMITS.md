@@ -3,7 +3,7 @@
 **Hazri does not claim to be "unhackable".** Like any mobile-plus-cloud system, it raises the technical and social cost of proxy attendance while staying transparent about physical, OS, and hardware boundaries.
 
 ## 1. Relay Attacks Outside Radio Scope
-- **Limitation:** A student in a lecture hall could theoretically share a live screen/video of the OTP, OR forward raw signed bytes if they somehow bypassed biometrics — Wait: even forwarding the OTP over WhatsApp fails **place proof** (`GpsLocationRule` + `RoomProofRule`) because the remote friend cannot easily observe the live 8-byte classroom BLE advertisement or campus GPS fixes inside a sealed Keystore envelope.
+- **Limitation:** A student in a lecture hall could theoretically share a live screen/video of the OTP. Even forwarding the OTP over WhatsApp fails **place proof** (`GpsLocationRule` + `RoomProofRule`) because the remote friend cannot easily observe the live 8-byte classroom BLE advertisement or campus GPS fixes inside a sealed Keystore envelope.
 - **Residual Gap:** If a classmate inside the room *simultaneously* holds a second unlocked phone logged into an absent student's account (physical phone-muling inside the classroom), radio/GPS/BLE checks naturally see the classroom environment. Per-use `BiometricPrompt` + 1-device-per-account prevents borrowing without unlocked biometric consent, and teacher visual headcount remains the final check.
 
 ## 2. `DEMO` Mode vs. `STRICT` Mode
