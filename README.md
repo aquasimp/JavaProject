@@ -58,7 +58,7 @@ Debug builds default to `http://10.0.2.2:8080/api/v1/` (emulator host loopback),
 - **Physical and indoor limits:** Concrete classrooms cause GPS multipath (mapped to `PENDING_REVIEW` rather than auto-reject), and remote cryptography cannot prevent a classmate inside the room from physically holding a second unlocked phone.
 - **Notification stubs:** Outbound notification gateways are feature-flagged off by default.
 - **Release API URL:** [`android/gradle.properties`](android/gradle.properties) points `HAZRI_RELEASE_API_BASE_URL` at a Vercel deployment URL (`https://hazri-attendance-eight.vercel.app/api/v1/`); override it when deploying your own backend.
-- **Licensing:** A license has not been selected for this repository yet.
+- **License:** [Apache-2.0](LICENSE).
 
 ## Docs
 
