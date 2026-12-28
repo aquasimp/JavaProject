@@ -30,9 +30,9 @@ This log records every architectural, dependency, and security trade-off made wh
 - **Reason:** Guarantees reproducible builds in CI and on fresh developer machines (including this workspace where global `mvn`/`gradle` are not on `PATH`).
 
 ### D-006: Single-Repo Initialization at Workspace Root on `main`
-- **Decision:** Initialized Git directly inside `c:\Users\anura\Downloads\Java Project` on branch `main` with remote `origin = https://github.com/aquasimp/JavaProject.git` (verified empty remote repository prior to initialization).
+- **Decision:** Initialized Git directly at the repository root on branch `main` with remote `origin = https://github.com/aquasimp/JavaProject.git` (verified empty remote repository prior to initialization).
 - **Alternatives:** Cloning into a nested folder.
-- **Reason:** Matches the mandatory GitHub workspace rule that `Java Project` itself is the repository root and preserves the attached `HAZRI_PROMPT.md` at root as specified in §13.
+- **Reason:** Matches the repository root layout on GitHub without nesting the Maven and Gradle projects inside an extra wrapper directory.
 
 ### D-007: OpenPDF `3.0.7` for Java 21 LTS Compatibility
 - **Decision:** Pin `com.github.librepdf:openpdf` to `3.0.7` (with package `org.openpdf.text.*`) instead of `4.0.0`.

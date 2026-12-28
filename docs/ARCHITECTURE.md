@@ -106,7 +106,7 @@ sequenceDiagram
 
 ## Database Entity-Relationship Model
 
-Flyway migrations [`V1__init.sql`](file:///backend/hazri-server/src/main/resources/db/migration/V1__init.sql) and [`V2__device_challenges.sql`](file:///backend/hazri-server/src/main/resources/db/migration/V2__device_challenges.sql) define 17 normalized tables:
+Flyway migrations [`V1__init.sql`](../backend/hazri-server/src/main/resources/db/migration/V1__init.sql) and [`V2__device_challenges.sql`](../backend/hazri-server/src/main/resources/db/migration/V2__device_challenges.sql) define 17 normalized tables:
 
 ```mermaid
 erDiagram

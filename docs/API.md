@@ -1,6 +1,6 @@
 # HAZRI REST API Reference (`/api/v1`)
 
-Generated and verified against the running OpenAPI schema exported to [`openapi.json`](file:///docs/openapi.json) (`springdoc-openapi 3.2.1` on `/v3/api-docs`).
+Generated and verified against the running OpenAPI schema exported to [`openapi.json`](openapi.json) (`springdoc-openapi 3.2.1` on `/v3/api-docs`).
 
 All error responses conform to RFC 9457 `application/problem+json` with `code`, `detail`, `traceId`, and student-safe messaging. Bearer endpoints require `Authorization: Bearer <accessToken>` unless marked public.
 
