@@ -62,6 +62,6 @@ Debug builds default to `http://10.0.2.2:8080/api/v1/` (emulator host loopback),
 
 - [Architecture](docs/ARCHITECTURE.md) · [API Reference](docs/API.md) · [Decisions](docs/DECISIONS.md)
 - [Threat Model](docs/THREAT_MODEL.md) · [Security Checklist](docs/SECURITY_CHECKLIST.md) · [Security Limits](docs/SECURITY_LIMITS.md) · [Privacy](docs/PRIVACY.md)
-- [Deployment](docs/DEPLOYMENT.md) · [Demo Script](docs/DEMO_SCRIPT.md) · [OOP Concepts](docs/OOP_CONCEPTS.md) · [Viva Q&A](docs/VIVA_QA.md)
+- [Deployment](docs/DEPLOYMENT.md) · [Demo Script](docs/DEMO_SCRIPT.md)
 
 [Apache-2.0 license](LICENSE)
