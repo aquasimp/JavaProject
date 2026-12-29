@@ -35,7 +35,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install the Android API used by app/build.gradle
-        run: sdkmanager "platforms;android-37" "platform-tools"
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37'
       - uses: gradle/actions/setup-gradle@v4
       - name: Test and assemble debug build
         working-directory: android
