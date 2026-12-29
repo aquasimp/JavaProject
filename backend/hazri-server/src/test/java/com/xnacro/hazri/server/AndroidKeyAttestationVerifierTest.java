@@ -198,6 +198,13 @@ class AndroidKeyAttestationVerifierTest {
                 .toList();
     }
 
+    static X509Certificate temporaryTestRoot() throws Exception {
+        KeyPair pair = genEcKeyPair();
+        Instant now = Instant.now();
+        return buildCaCert("CN=Hazri ephemeral test CA", pair, pair, null,
+                now.minusSeconds(60), now.plus(Duration.ofDays(1)));
+    }
+
     private static X509Certificate buildCaCert(
             String subjectDn,
             KeyPair subjectKp,
